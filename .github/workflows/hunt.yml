@@ -148,9 +148,11 @@ jobs:
           S=$(printf %04d "$SEC")
           OUT="$RUNNER_TEMP/pub/s$S"
           mkdir -p "$OUT"
-          for f in candidates.csv new_candidates.csv; do [ -f "results/s$S/$f" ] && cp "results/s$S/$f" "$OUT/"; done
-          [ -d "results/s$S/autovet" ] && cp -r "results/s$S/autovet" "$OUT/"
-          [ -d "results/s$S/plots" ] && cp -r "results/s$S/plots" "$OUT/"
+          for f in candidates.csv new_candidates.csv; do
+            if [ -f "results/s$S/$f" ]; then cp "results/s$S/$f" "$OUT/"; fi
+          done
+          if [ -d "results/s$S/autovet" ]; then cp -r "results/s$S/autovet" "$OUT/"; fi
+          if [ -d "results/s$S/plots" ]; then cp -r "results/s$S/plots" "$OUT/"; fi
           echo "run $GH_RUN finished $(date -u +%FT%TZ)" > "$OUT/RUN.txt"
           git config --global user.name "tess-hunter-bot"
           git config --global user.email "actions@users.noreply.github.com"
