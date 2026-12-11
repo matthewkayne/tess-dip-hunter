@@ -1,0 +1,150 @@
+name: Hunt
+
+# Start from the GitHub app: Actions -> Hunt -> Run workflow.
+# Each sector runs on its own machine, in parallel.
+on:
+  workflow_dispatch:
+    inputs:
+      sectors:
+        description: "Sectors to hunt, comma separated (blank = newest 4 full sectors)"
+        required: false
+        default: ""
+      max_stars:
+        description: "Max new stars per sector (0 = all)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sectors: ${{ steps.pick.outputs.sectors }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: pick
+        env:
+          REQ: ${{ github.event.inputs.sectors }}
+        run: |
+          if [ -n "$REQ" ]; then
+            S=$(python -c "import os,json; print(json.dumps([int(x) for x in os.environ['REQ'].split(',') if x.strip()]))")
+          else
+            L=$(python -c "import fetch; print(fetch.latest_sector())")
+            S=$(python -c "print([${L}-i for i in range(4)])")
+          fi
+          echo "sectors=$S" >> "$GITHUB_OUTPUT"
+          echo "Hunting sectors: $S"
+
+  hunt:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        sector: ${{ fromJson(needs.plan.outputs.sectors) }}
+    env:
+      PYTHONWARNINGS: ignore
+      PYTHONUNBUFFERED: "1"
+      MPLBACKEND: Agg
+    steps:
+      - name: Free disk space (remove preinstalled tools we don't need)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Cache past sector star lists
+        uses: actions/cache@v4
+        with:
+          path: data/lists
+          key: star-lists-${{ matrix.sector }}
+          restore-keys: star-lists-
+      - name: Download stars new to TESS
+        env:
+          SEC: ${{ matrix.sector }}
+          MAXN: ${{ github.event.inputs.max_stars }}
+        run: |
+          if [ "${MAXN:-0}" = "0" ]; then python fetch.py --sector "$SEC" --all --first-look all
+          else python fetch.py --sector "$SEC" --n "$MAXN" --first-look all; fi
+      - name: Scan
+        env: { SEC: "${{ matrix.sector }}" }
+        run: |
+          S=$(printf %04d "$SEC")
+          python scan.py "data/s$S" --out "results/s$S"
+      - name: Delete raw files with nothing interesting (frees disk)
+        env: { SEC: "${{ matrix.sector }}" }
+        run: |
+          S=$(printf %04d "$SEC")
+          python - "$S" <<'PY'
+          import sys, pathlib, pandas as pd
+          S = sys.argv[1]
+          keep = set(pd.read_csv(f"results/s{S}/candidates.csv").file)
+          n = 0
+          for f in pathlib.Path(f"data/s{S}").glob("*.fits"):
+              if str(f) not in keep:
+                  f.unlink(); n += 1
+          print(f"removed {n} raw files, kept {len(keep)} candidates")
+          PY
+      - name: Remove known objects
+        env: { SEC: "${{ matrix.sector }}" }
+        run: python crossmatch.py "results/s$(printf %04d "$SEC")"
+      - name: Automatic checks
+        env: { SEC: "${{ matrix.sector }}" }
+        run: python autovet.py "results/s$(printf %04d "$SEC")" --max 150
+      - name: Plots for anything not rejected
+        if: always()
+        env: { SEC: "${{ matrix.sector }}" }
+        run: |
+          S=$(printf %04d "$SEC")
+          python - "$S" <<'PY'
+          import sys, pathlib, pandas as pd, lightkurve as lk
+          from dips import analyse
+          from plots import plot_candidate, describe
+          S = sys.argv[1]
+          res = pathlib.Path(f"results/s{S}")
+          p = res / "autovet" / "summary.csv"
+          if not p.exists():
+              sys.exit(0)
+          v = pd.read_csv(p)
+          c = pd.read_csv(res / "candidates.csv").set_index("tic")
+          (res / "plots").mkdir(exist_ok=True)
+          for tic in v[v.verdict != "REJECTED"].tic:
+              r = c.loc[tic]
+              s, x = analyse(lk.read(r["file"], quality_bitmask="hard"))
+              plot_candidate(s, x, f"TIC {tic} sector {int(r['sector'])}", res / "plots" / f"TIC{tic}.png")
+          PY
+      - name: Keep raw files only for checked stars
+        if: always()
+        env: { SEC: "${{ matrix.sector }}" }
+        run: |
+          S=$(printf %04d "$SEC")
+          mkdir -p "keep/s$S"
+          if [ -f "results/s$S/autovet/summary.csv" ]; then
+            python -c "
+          import pandas as pd, pathlib, shutil, sys
+          S='$S'
+          v=pd.read_csv(f'results/s{S}/autovet/summary.csv')
+          keep=set(v[v.verdict!='REJECTED'].tic.astype(int))
+          for f in pathlib.Path(f'data/s{S}').glob('*.fits'):
+              try: tic=int(f.name.split('-')[2])
+              except Exception: continue
+              if tic in keep: shutil.copy(f, f'keep/s{S}/')
+          "
+          fi
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-s${{ matrix.sector }}
+          path: |
+            results/
+            keep/
+          retention-days: 90
