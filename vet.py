@@ -40,6 +40,24 @@ def difference_image(tpf, t0, dur_d):
     return diff, ref
 
 
+def difference_significance(tpf, t0, dur_d, diff):
+    """How clearly the lost light stands out: peak of diff / its per-pixel noise.
+    Below ~5, the location of the dip in the pixels is not trustworthy."""
+    t = tpf.time.value
+    flux = tpf.flux.value
+    ok = (np.asarray(tpf.quality) == 0) & np.isfinite(flux).any(axis=(1, 2))
+    inn = ok & (np.abs(t - t0) < dur_d / 2)
+    out = ok & (np.abs(t - t0) > dur_d) & (np.abs(t - t0) < 3 * dur_d)
+    sd = np.nanstd(flux[out], 0)
+    err = sd * np.sqrt(1 / max(inn.sum(), 1) + 1 / max(out.sum(), 1))
+    # total lost light in a 3x3 box around the brightest lost-light pixel, over its noise
+    img = np.nan_to_num(diff)
+    py, px = np.unravel_index(np.argmax(img), img.shape)
+    sl = (slice(max(0, py - 1), py + 2), slice(max(0, px - 1), px + 2))
+    noise = np.sqrt(np.nansum(err[sl] ** 2))
+    return float(np.nansum(img[sl]) / noise) if noise > 0 else 0.0
+
+
 def centroid(img):
     img = np.clip(np.nan_to_num(img), 0, None)
     y, x = np.indices(img.shape)

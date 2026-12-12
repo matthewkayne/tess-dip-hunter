@@ -219,13 +219,14 @@ def _alarm(signum, frame):
 def main():
     import lightkurve as lk
     from dips import analyse
-    from vet import gaia_neighbours, get_pixels, difference_image, dip_location
+    from vet import gaia_neighbours, get_pixels, difference_image, dip_location, difference_significance
 
     ap = argparse.ArgumentParser()
     ap.add_argument("results")
     ap.add_argument("--max", type=int, default=60)
     ap.add_argument("--resume", default=None,
                     help="summary.csv from an earlier, cut-off run: those stars are kept, not redone")
+    ap.add_argument("--fresh", action="store_true", help="recheck every candidate even when resuming")
     a = ap.parse_args()
 
     res = Path(a.results)
@@ -247,7 +248,7 @@ def main():
           f"(depth under 5%, signal strong, star brighter than mag 15, not at a glitch time)")
 
     rows = []
-    if a.resume and Path(a.resume).exists():
+    if a.resume and Path(a.resume).exists() and not a.fresh:
         prev = pd.read_csv(a.resume)
         prev = prev[~prev.verdict.isin(["INCOMPLETE"])]      # failed checks get another go
         rows = prev.to_dict("records")
@@ -388,21 +389,27 @@ def main():
             if tpf is not None:
                 diff, _ = difference_image(tpf, t0, dur_d)
                 if diff is not None:
+                    sig = difference_significance(tpf, t0, dur_d, diff)
+                    row["pixel_signal_sigma"] = round(sig, 1)
                     dx, dy = dip_location(diff)
                     tx, ty = tpf.wcs.world_to_pixel(SkyCoord(r.ra * u.deg, r.dec * u.deg))
                     off_t = float(np.hypot(dx - tx, dy - ty))
                     row["dip_offset_from_target_px"] = round(off_t, 2)
-                    if len(culprits):
-                        cx, cy = tpf.wcs.world_to_pixel(SkyCoord(culprits.ra.values * u.deg,
-                                                                 culprits.dec.values * u.deg))
-                        off_c = float(np.min(np.hypot(dx - np.atleast_1d(cx), dy - np.atleast_1d(cy))))
-                        row["dip_offset_from_culprit_px"] = round(off_c, 2)
-                        if off_c < off_t:
-                            reasons.append("dip sits on a neighbouring star")
-                    if off_t > 1.0:
-                        reasons.append("dip is off-centre from the target")
-                    elif off_t < 0.5 and not any("neighbour" in x for x in reasons):
-                        good.append("dip is on the target star")
+                    if sig < 5:
+                        # dip too faint in the pixels to say where it comes from
+                        caution.append("dip too faint in the pixel images to locate; needs a closer look")
+                    else:
+                        if len(culprits):
+                            cx, cy = tpf.wcs.world_to_pixel(SkyCoord(culprits.ra.values * u.deg,
+                                                                     culprits.dec.values * u.deg))
+                            off_c = float(np.min(np.hypot(dx - np.atleast_1d(cx), dy - np.atleast_1d(cy))))
+                            row["dip_offset_from_culprit_px"] = round(off_c, 2)
+                            if off_c < off_t:
+                                reasons.append("dip sits on a neighbouring star")
+                        if off_t > 1.0:
+                            reasons.append("dip is off-centre from the target")
+                        elif off_t < 0.5 and not any("neighbour" in x for x in reasons):
+                            good.append("dip is on the target star")
         except Exception as e:
             row["neighbour_check_error"] = str(e)[:100]
 

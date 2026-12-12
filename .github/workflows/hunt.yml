@@ -13,6 +13,10 @@ on:
         description: "Max new stars per sector (0 = all)"
         required: false
         default: "0"
+      fresh_checks:
+        description: "Recheck every candidate of sectors already scanned (after a checks upgrade)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -130,6 +134,7 @@ jobs:
           if [ "${{ steps.prev.outputs.resume }}" = "true" ]; then
             PREV="--resume $RUNNER_TEMP/prev/s$S/autovet/summary.csv"
           fi
+          if [ "${{ github.event.inputs.fresh_checks }}" = "true" ]; then PREV="$PREV --fresh"; fi
           python autovet.py "results/s$S" --max 150 $PREV
       - name: Plots for anything not rejected
         if: always()
