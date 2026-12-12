@@ -323,7 +323,7 @@ def main():
 
         # 2. other sectors
         signal.signal(signal.SIGALRM, _alarm)
-        signal.alarm(900)
+        signal.alarm(420)
         try:
             this = lk.read(r.file, quality_bitmask="hard")
             others = retry(lambda: other_sectors(lk, tic, sec))
@@ -375,7 +375,7 @@ def main():
             row["sector_check_error"] = str(e)[:100]
 
         # 3. neighbours
-        signal.alarm(600)
+        signal.alarm(300)
         try:
             nb = retry(lambda: gaia_neighbours(r.ra, r.dec))
             tg = nb.iloc[0].phot_g_mean_mag
