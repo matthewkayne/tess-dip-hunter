@@ -17,6 +17,7 @@ Usage:  python autovet.py results/s0109 [--max 60]
 """
 import argparse
 import json
+import signal
 import logging
 import time
 import warnings
@@ -113,7 +114,11 @@ def raw_vs_processed(path, t0, dur_d):
         br = np.where(np.diff(good) > 0.25)[0]
         edges = np.r_[good[0], good[br], good[br + 1], good[-1]]
         gap_dist = float(np.min(np.abs(edges - t0)))
-    return out["PDCSAP_FLUX"], out["SAP_FLUX"], float(crowd), gap_dist
+        # small holes (over ~45 min) also produce one-point fake dips at their edges
+        sb = np.where(np.diff(good) > 0.03)[0]
+        small = np.r_[good[sb], good[sb + 1]] if len(sb) else np.array([np.inf])
+        small_dist = float(np.min(np.abs(small - t0)))
+    return out["PDCSAP_FLUX"], out["SAP_FLUX"], float(crowd), gap_dist, small_dist
 
 
 def other_sectors(lk, tic, this_sector):
@@ -202,6 +207,14 @@ def fold_checks(lcs, P, T0, dur_d):
                 t=t, f=f, ph=ph)
 
 
+class TookTooLong(Exception):
+    pass
+
+
+def _alarm(signum, frame):
+    raise TookTooLong("check took too long (archive not responding)")
+
+
 # ------------------------------------------------------------------ main
 def main():
     import lightkurve as lk
@@ -236,6 +249,7 @@ def main():
     rows = []
     if a.resume and Path(a.resume).exists():
         prev = pd.read_csv(a.resume)
+        prev = prev[~prev.verdict.isin(["INCOMPLETE"])]      # failed checks get another go
         rows = prev.to_dict("records")
         cand = cand[~cand.tic.isin(set(prev.tic))]
         print(f"Resuming: {len(prev)} stars already checked, {len(cand)} left")
@@ -257,13 +271,15 @@ def main():
         if near_glitch(t0, bad_t):
             reasons.append("same moment as a spacecraft glitch")
         try:
-            pdc, sap, crowd, gap_d = raw_vs_processed(r.file, t0, dur_d)
+            pdc, sap, crowd, gap_d, small_d = raw_vs_processed(r.file, t0, dur_d)
             row["raw_depth_ppt"], row["processed_depth_ppt"] = round(sap * 1e3, 2), round(pdc * 1e3, 2)
             row["crowding"], row["hours_from_data_gap"] = round(crowd, 3), round(gap_d * 24, 1)
             if not (pdc > 0 and 0.6 < (sap / crowd) / pdc < 1.6):
                 reasons.append("raw and processed brightness disagree")
             if gap_d < 0.5:
                 reasons.append("dip is within 12 hours of a gap in the data (where glitches live)")
+            elif small_d < max(0.1, dur_d):
+                reasons.append("dip sits right next to a short hole in the data")
         except Exception as e:
             row["raw_check_error"] = str(e)[:80]
         if pd.notna(r.get("radius")) and depth > 0:
@@ -305,6 +321,8 @@ def main():
             caution.append("needs a manual Variable Star Index check")
 
         # 2. other sectors
+        signal.signal(signal.SIGALRM, _alarm)
+        signal.alarm(900)
         try:
             this = lk.read(r.file, quality_bitmask="hard")
             others = retry(lambda: other_sectors(lk, tic, sec))
@@ -356,6 +374,7 @@ def main():
             row["sector_check_error"] = str(e)[:100]
 
         # 3. neighbours
+        signal.alarm(600)
         try:
             nb = retry(lambda: gaia_neighbours(r.ra, r.dec))
             tg = nb.iloc[0].phot_g_mean_mag
@@ -387,6 +406,7 @@ def main():
         except Exception as e:
             row["neighbour_check_error"] = str(e)[:100]
 
+        signal.alarm(0)
         checks_failed = [k for k in ("sector_check_error", "neighbour_check_error") if k in row]
         if reasons:
             verdict = "REJECTED"
