@@ -278,7 +278,7 @@ def main():
                 reasons.append("raw and processed brightness disagree")
             if gap_d < 0.5:
                 reasons.append("dip is within 12 hours of a gap in the data (where glitches live)")
-            elif small_d < max(0.1, dur_d):
+            elif small_d < 0.04:          # dip centre within an hour of a hole
                 reasons.append("dip sits right next to a short hole in the data")
         except Exception as e:
             row["raw_check_error"] = str(e)[:80]
