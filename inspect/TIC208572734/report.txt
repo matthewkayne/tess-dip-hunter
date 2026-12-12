@@ -1,0 +1,37 @@
+TIC 208572734  candidate dip at 4048.3104 (3.0 h)
+
+SearchResult containing 14 data products.
+
+ #      mission     year       author      exptime target_name distance
+                                              s                 arcsec 
+--- --------------- ---- ----------------- ------- ----------- --------
+  0 TESS Sector 100 2026              SPOC     120   208572734      0.0
+  1 TESS Sector 101 2026              SPOC     120   208572734      0.0
+  2 TESS Sector 102 2026              SPOC     120   208572734      0.0
+  3  TESS Sector 99 2026              SPOC     120   208572734      0.0
+  4  TESS Sector 65 2023         TESS-SPOC     200   208572734      0.0
+  5  TESS Sector 11 2019               QLP    1800   208572734      0.0
+  6  TESS Sector 38 2021               QLP     600   208572734      0.0
+  7  TESS Sector 65 2023               QLP     200   208572734      0.0
+  8 TESS Sector 100 2026               QLP     200   208572734      0.0
+  9 TESS Sector 101 2026               QLP     200   208572734      0.0
+ 10 TESS Sector 102 2026               QLP     200   208572734      0.0
+ 11  TESS Sector 99 2026               QLP     600   208572734      0.0
+ 12  TESS Sector 11 2019 GSFC-ELEANOR-LITE    1800   208572734      0.0
+ 13  TESS Sector 11 2019              TGLC    1800   208572734      0.0
+
+TESS Sector 100 SPOC: span 4073.99-4100.02, noise 746 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4074.275, 6.5, 1.37, 3.4999999999999996, False), (4087.275, 7.4, 1.91, 2.5, False)]
+TESS Sector 101 SPOC: span 4100.92-4125.53, noise 755 ppm/30min, dips (t0, snr, ppt, h, near_edge): []
+TESS Sector 102 SPOC: span 4127.23-4151.42, noise 671 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4151.426, 8.1, 1.11, 3.0, True)]
+TESS Sector 99 SPOC: span 4046.11-4073.78, noise 668 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4048.31, 9.9, 2.18, 3.0, False)]
+TESS Sector 65 TESS-SPOC: span 3068.75-3094.66, noise 1122 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(3074.111, 6.2, 1.11, 5.0, False), (3087.069, 7.0, 1.11, 3.4999999999999996, False)]
+TESS Sector 11 QLP: span 1596.81-1623.87, noise 931 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1597.255, 13.3, 3.37, 9.5, True), (1606.255, 6.9, 2.0, 3.0, False), (1611.651, 6.1, 1.24, 16.0, True)]
+TESS Sector 38 QLP: span 2333.86-2360.55, noise 1241 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(2340.039, 125.9, 46.0, 2.0, False), (2346.123, 13.6, 1.86, 10.5, True), (2353.873, 159.1, 58.11, 2.0, False), (2360.414, 6.1, 1.43, 4.0, True)]
+TESS Sector 65 QLP: span 3068.75-3096.59, noise 1092 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(3083.257, 12.5, 1.71, 15.499999999999998, False), (3087.069, 6.1, 1.09, 3.4999999999999996, False), (3089.986, 7.0, 0.95, 9.0, False), (3096.027, 6.2, 0.86, 7.5, False)]
+TESS Sector 100 QLP: span 4073.99-4100.46, noise 651 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4074.317, 6.7, 1.37, 3.0, False), (4086.817, 10.2, 1.11, 8.5, False), (4093.942, 15.8, 1.21, 5.5, False), (4100.275, 16.4, 3.08, 9.5, True)]
+TESS Sector 101 QLP: span 4100.68-4126.80, noise 791 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4100.733, 6.5, 1.31, 3.0, True), (4107.317, 6.0, 0.45, 10.5, False), (4113.775, 9.5, 1.28, 8.0, False), (4119.858, 13.0, 2.26, 13.5, False), (4126.254, 41.0, 5.69, 17.0, True), (4113.296, 39.8, 5.53, 18.5, False)]
+TESS Sector 102 QLP: span 4127.02-4151.78, noise 719 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4127.054, 30.1, 3.21, 5.0, True), (4139.241, 312.1, 53.6, 10.0, False), (4145.97, 34.2, 9.66, 2.0, False), (4151.783, 42.6, 6.5, 6.5, True), (4133.074, 6.3, 0.67, 8.0, False)]
+TESS Sector 99 QLP: span 4046.11-4073.78, noise 707 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4048.313, 7.9, 1.73, 3.0, False), (4073.584, 21.7, 1.16, 11.0, True)]
+TESS Sector 11 GSFC-ELEANOR-LITE: span 1596.81-1623.87, noise 898 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1596.859, 11.8, 3.37, 3.0, True), (1598.296, 12.8, 4.59, 2.5, False), (1603.817, 10.7, 3.84, 2.0, False), (1605.609, 9.1, 3.26, 2.0, False), (1607.296, 8.4, 3.03, 2.0, False), (1611.005, 7.5, 1.46, 18.0, True)]
+TESS Sector 11 TGLC: span 1596.81-1623.87, noise 2625 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1597.067, 11.9, 6.05, 14.5, True), (1623.797, 6.7, 10.26, 2.5, True), (1597.463, 6.3, 10.85, 5.0, False), (1611.567, 6.1, 6.46, 16.5, True)]
+pixels (pixel file): lost-light signal 7.6 sigma, offset from target 0.15 px
