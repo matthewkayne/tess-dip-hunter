@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         sector: ${{ fromJson(needs.plan.outputs.sectors) }}
     env:
@@ -99,8 +99,10 @@ jobs:
           SEC: ${{ matrix.sector }}
           MAXN: ${{ github.event.inputs.max_stars }}
         run: |
-          if [ "${MAXN:-0}" = "0" ]; then python fetch.py --sector "$SEC" --all --first-look all
-          else python fetch.py --sector "$SEC" --n "$MAXN" --first-look all; fi
+          # time limit on the download so the job always has time to scan and check
+          if [ "${MAXN:-0}" = "0" ]; then timeout 150m python fetch.py --sector "$SEC" --all --first-look all --workers 12 || true
+          else timeout 150m python fetch.py --sector "$SEC" --n "$MAXN" --first-look all --workers 12 || true; fi
+          ls "data/s$(printf %04d "$SEC")" 2>/dev/null | wc -l | xargs echo "files downloaded:"
       - name: Scan
         if: steps.prev.outputs.resume != 'true'
         env: { SEC: "${{ matrix.sector }}" }
