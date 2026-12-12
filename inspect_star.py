@@ -26,7 +26,15 @@ def main():
     dur_h = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0
     sector = int(sys.argv[4]) if len(sys.argv) > 4 else None
     out = Path(f"inspect/TIC{tic}"); out.mkdir(parents=True, exist_ok=True)
-    sr = lk.search_lightcurve(f"TIC {tic}")
+    import time
+    for attempt in range(5):
+        try:
+            sr = lk.search_lightcurve(f"TIC {tic}")
+            break
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(90)
     lines = [f"TIC {tic}  candidate dip at {t0} ({dur_h} h)", "", str(sr), ""]
     seen = set()
     lcs = []
