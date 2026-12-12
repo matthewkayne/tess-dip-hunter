@@ -1,0 +1,33 @@
+TIC 178994149  candidate dip at 3998.9107 (3.0 h)
+
+SearchResult containing 11 data products.
+
+ #      mission     year       author      exptime target_name distance
+                                              s                 arcsec 
+--- --------------- ---- ----------------- ------- ----------- --------
+  0  TESS Sector 98 2025              SPOC     120   178994149      0.0
+  1 TESS Sector 106 2026              SPOC     120   178994149      0.0
+  2 TESS Sector 107 2026              SPOC     120   178994149      0.0
+  3  TESS Sector 98 2025               QLP     200   178994149      0.0
+  4  TESS Sector 05 2018 GSFC-ELEANOR-LITE    1800   178994149      0.0
+  5  TESS Sector 05 2018               T16    1800   178994149      0.0
+  6  TESS Sector 05 2018              TARS    1800   178994149      0.0
+  7  TESS Sector 32 2020              TARS     600   178994149      0.0
+  8  TESS Sector 05 2018             TASOC    1800   178994149      0.0
+  9  TESS Sector 05 2018             TASOC    1800   178994149      0.0
+ 10  TESS Sector 05 2018              TGLC    1800   178994149      0.0
+
+TESS Sector 05 T16: download failed Error in reading Data product /home/runner/.cache/lightkurve/mastDownload/HLSP/hlsp_t16_tess_ffi_s0005-cam2-ccd1-04879180296770956416_tess_v01/hlsp_t16_tess_ffi_s0005-cam2-ccd1-04879180296770956416_tess_v01_llc.fits of type generic .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.
+TESS Sector 05 TARS: download failed Error in reading Data product /home/runner/.cache/lightkurve/mastDownload/HLSP/hlsp_tars_tess_ffi_s0005-0000000178994149_tess/hlsp_tars_tess_ffi_s0005-0000000178994149_tess_v01_lc.fits of type generic .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.
+TESS Sector 32 TARS: download failed Error in reading Data product /home/runner/.cache/lightkurve/mastDownload/HLSP/hlsp_tars_tess_ffi_s0032-0000000178994149_tess/hlsp_tars_tess_ffi_s0032-0000000178994149_tess_v01_lc.fits of type generic .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.
+TESS Sector 98 SPOC: span 3988.50-4045.88, noise 2515 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(3998.911, 16.1, 21.95, 3.0, False), (4009.348, 9.4, 17.39, 2.0, False)]
+TESS Sector 106 SPOC: span 4236.21-4260.35, noise 2247 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4236.408, 7.2, 3.23, 8.0, True)]
+TESS Sector 107 SPOC: span 4265.26-4290.77, noise 2774 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(4276.249, 6.1, 8.3, 5.0, True)]
+TESS Sector 98 QLP: span 3988.50-4045.90, noise 2553 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(3988.932, 13.2, 12.85, 4.5, False), (3992.182, 42.6, 56.83, 3.0, False), (3998.911, 13.4, 17.89, 3.0, False), (4009.349, 6.2, 11.67, 2.0, False), (4006.015, 8.4, 4.75, 6.0, False), (4018.911, 10.7, 10.73, 10.5, False), (4033.849, 9.7, 9.74, 13.0, False), (4005.015, 9.9, 9.86, 18.5, False)]
+TESS Sector 05 GSFC-ELEANOR-LITE: span 1437.99-1464.06, noise 2445 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1438.296, 12.0, 6.3, 6.999999999999999, True), (1444.587, 10.6, 17.7, 2.0, False), (1455.858, 11.7, 19.6, 2.0, False), (1463.337, 6.9, 12.04, 2.0, False), (1448.525, 6.5, 12.32, 2.0, False)]
+TESS Sector 05 TASOC: span 1437.99-1464.26, noise 5812828 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1438.462, 35.3, 104362.81, 2.0, False), (1439.15, 7.0, 20618.48, 1.5, False), (1439.879, 20.5, 120102.32, 2.0, False), (1440.462, 135.4, 539890.79, 2.0, False), (1441.317, 6.1, 17950.83, 2.0, False), (1442.337, 285.6, 1138399.78, 2.0, False), (1443.275, 35.3, 104315.56, 2.0, False), (1445.067, 7.2, 21116.0, 2.0, False), (1446.129, 65.4, 192997.05, 2.0, False), (1446.837, 12.2, 35938.96, 2.5, False), (1453.046, 11.6, 46370.62, 2.5, False), (1453.796, 27.2, 159733.73, 1.5, False), (1454.379, 20.7, 61155.63, 2.0, False), (1456.087, 7.7, 22867.23, 1.5, False), (1458.254, 157.0, 463627.61, 1.5, False), (1458.983, 16.6, 66189.57, 2.0, False), (1460.629, 55.4, 163560.13, 2.5, False), (1461.421, 14.9, 34325.92, 3.4999999999999996, False), (1461.942, 19.7, 58073.83, 2.0, False), (1462.504, 30.3, 120793.97, 2.0, False), (1462.983, 7.2, 21304.18, 2.0, False), (1438.067, 387.4, 1755461.23, 4.0, True), (1440.962, 12.8, 50922.26, 1.5, False), (1441.754, 9.8, 38938.51, 1.5, False), (1443.671, 21.4, 85204.21, 2.0, False), (1450.108, 7.2, 28786.76, 2.5, True), (1457.483, 11330.8, 45165310.31, 2.0, False), (1464.171, 77.9, 457144.72, 1.5, True), (1447.712, 29.2, 170998.49, 1.5, False), (1449.462, 18.5, 108323.36, 1.5, False), (1453.525, 12.5, 73270.41, 1.5, False), (1461.087, 76.0, 445859.14, 2.0, False)]
+TESS Sector 05 TGLC: span 1437.99-1464.06, noise 3496 ppm/30min, dips (t0, snr, ppt, h, near_edge): [(1464.046, 8.9, 21.58, 1.0, True)]
+pixels (pixel file): lost-light signal 15.0 sigma, offset from target 0.40 px
