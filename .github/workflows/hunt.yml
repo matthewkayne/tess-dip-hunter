@@ -67,7 +67,30 @@ jobs:
           path: data/lists
           key: star-lists-${{ matrix.sector }}
           restore-keys: star-lists-
+      - name: Look for earlier partial results
+        id: prev
+        env: { SEC: "${{ matrix.sector }}" }
+        run: |
+          S=$(printf %04d "$SEC")
+          P="$RUNNER_TEMP/prev"
+          if git clone -q --depth 1 --branch results "https://github.com/${{ github.repository }}" "$P" 2>/dev/null \
+             && [ -f "$P/s$S/autovet/summary.csv" ] && [ -f "$P/s$S/new_candidates.csv" ]; then
+            echo "resume=true" >> "$GITHUB_OUTPUT"
+            mkdir -p "results/s$S"
+            cp "$P/s$S/candidates.csv" "$P/s$S/new_candidates.csv" "results/s$S/"
+            # older runs didn't publish all_stars.csv; candidates stand in for glitch timing
+            if [ -f "$P/s$S/all_stars.csv" ]; then cp "$P/s$S/all_stars.csv" "results/s$S/"
+            else cp "$P/s$S/candidates.csv" "results/s$S/all_stars.csv"; fi
+            echo "Resuming sector $SEC from earlier results"
+          else
+            echo "resume=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download candidate files only (resume)
+        if: steps.prev.outputs.resume == 'true'
+        env: { SEC: "${{ matrix.sector }}" }
+        run: python fetch.py --sector "$SEC" --only "results/s$(printf %04d "$SEC")/new_candidates.csv"
       - name: Download stars new to TESS
+        if: steps.prev.outputs.resume != 'true'
         env:
           SEC: ${{ matrix.sector }}
           MAXN: ${{ github.event.inputs.max_stars }}
@@ -75,11 +98,13 @@ jobs:
           if [ "${MAXN:-0}" = "0" ]; then python fetch.py --sector "$SEC" --all --first-look all
           else python fetch.py --sector "$SEC" --n "$MAXN" --first-look all; fi
       - name: Scan
+        if: steps.prev.outputs.resume != 'true'
         env: { SEC: "${{ matrix.sector }}" }
         run: |
           S=$(printf %04d "$SEC")
           python scan.py "data/s$S" --out "results/s$S"
       - name: Delete raw files with nothing interesting (frees disk)
+        if: steps.prev.outputs.resume != 'true'
         env: { SEC: "${{ matrix.sector }}" }
         run: |
           S=$(printf %04d "$SEC")
@@ -94,11 +119,18 @@ jobs:
           print(f"removed {n} raw files, kept {len(keep)} candidates")
           PY
       - name: Remove known objects
+        if: steps.prev.outputs.resume != 'true'
         env: { SEC: "${{ matrix.sector }}" }
         run: python crossmatch.py "results/s$(printf %04d "$SEC")"
-      - name: Automatic checks
+      - name: Automatic checks (resumes from earlier partial results if any)
         env: { SEC: "${{ matrix.sector }}" }
-        run: python autovet.py "results/s$(printf %04d "$SEC")" --max 150
+        run: |
+          S=$(printf %04d "$SEC")
+          PREV=""
+          if [ "${{ steps.prev.outputs.resume }}" = "true" ]; then
+            PREV="--resume $RUNNER_TEMP/prev/s$S/autovet/summary.csv"
+          fi
+          python autovet.py "results/s$S" --max 150 $PREV
       - name: Plots for anything not rejected
         if: always()
         env: { SEC: "${{ matrix.sector }}" }
@@ -148,7 +180,7 @@ jobs:
           S=$(printf %04d "$SEC")
           OUT="$RUNNER_TEMP/pub/s$S"
           mkdir -p "$OUT"
-          for f in candidates.csv new_candidates.csv; do
+          for f in candidates.csv new_candidates.csv all_stars.csv; do
             if [ -f "results/s$S/$f" ]; then cp "results/s$S/$f" "$OUT/"; fi
           done
           if [ -d "results/s$S/autovet" ]; then cp -r "results/s$S/autovet" "$OUT/"; fi

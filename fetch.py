@@ -134,6 +134,8 @@ def main():
                          "this one, or in every earlier sector with 'all'")
     ap.add_argument("--n", type=int, default=2000, help="random sample size")
     ap.add_argument("--all", action="store_true", help="download every star in the sector")
+    ap.add_argument("--only", default=None,
+                    help="CSV with a 'file' column: download just those files (used when resuming)")
     ap.add_argument("--out", default="data")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--workers", type=int, default=8)
@@ -151,6 +153,13 @@ def main():
     if not files:
         sys.exit("No files found. Check the sector number.")
     print(f"{len(files)} stars in sector {a.sector}")
+
+    if a.only:
+        import csv
+        wanted = {Path(r["file"]).name for r in csv.DictReader(open(a.only))}
+        files = [(n, u) for n, u in files if n in wanted]
+        print(f"Resume mode: downloading only the {len(files)} candidate files")
+        a.first_look, a.all = None, True
 
     if a.first_look:
         k = 0 if str(a.first_look).lower() == "all" else int(a.first_look)

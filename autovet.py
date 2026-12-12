@@ -211,6 +211,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results")
     ap.add_argument("--max", type=int, default=60)
+    ap.add_argument("--resume", default=None,
+                    help="summary.csv from an earlier, cut-off run: those stars are kept, not redone")
     a = ap.parse_args()
 
     res = Path(a.results)
@@ -232,7 +234,12 @@ def main():
           f"(depth under 5%, signal strong, star brighter than mag 15, not at a glitch time)")
 
     rows = []
-    todo = cand.head(a.max)
+    if a.resume and Path(a.resume).exists():
+        prev = pd.read_csv(a.resume)
+        rows = prev.to_dict("records")
+        cand = cand[~cand.tic.isin(set(prev.tic))]
+        print(f"Resuming: {len(prev)} stars already checked, {len(cand)} left")
+    todo = cand.head(max(0, a.max - len(rows)))
     for k, (_, r) in enumerate(todo.iterrows(), 1):
         status.write_text(f"running {k}/{len(todo)}  {time.strftime('%H:%M')}\n")
         tic, sec = int(r.tic), int(r.sector)
