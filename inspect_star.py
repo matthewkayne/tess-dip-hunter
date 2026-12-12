@@ -40,13 +40,18 @@ def main():
             if lc is None:
                 continue
             lc = lc.remove_nans().normalize()
+            lc = lc[np.isfinite(np.asarray(lc.flux.value, float))]
             lcs.append((m, a, lc))
         except Exception as e:
             lines.append(f"{m} {a}: download failed {e}")
     n = len(lcs)
     fig, axes = plt.subplots(max(n, 1), 1, figsize=(13, 2.4 * max(n, 1)), squeeze=False)
     for ax, (m, a, lc) in zip(axes[:, 0], lcs):
-        s, x = analyse(lc)
+        try:
+            s, x = analyse(lc)
+        except Exception as e:
+            lines.append(f"{m} {a}: analysis failed {e}")
+            continue
         tb, fb = x["binned"]
         ax.plot(x["t"], x["flat"], ".", ms=0.6, color="0.7")
         ax.plot(tb, fb, ".", ms=2, color="k")
@@ -89,8 +94,17 @@ def main():
     except Exception as e:
         lines.append(f"pixel step failed: {e}")
     (out / "report.txt").write_text("\n".join(lines))
+    (out / "report.txt").write_text("\n".join(lines))
     print("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main()
+    import traceback
+    try:
+        main()
+    except Exception:
+        tic = sys.argv[1] if len(sys.argv) > 1 else "unknown"
+        out = Path(f"inspect/TIC{tic}"); out.mkdir(parents=True, exist_ok=True)
+        (out / "error.txt").write_text(traceback.format_exc())
+        print(traceback.format_exc())
+        sys.exit(1)
