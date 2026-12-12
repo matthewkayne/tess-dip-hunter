@@ -1,1 +1,1 @@
-done 04:10 {"REJECTED": 7, "POSSIBLE": 1}
+done 07:46 {"REJECTED": 7}
