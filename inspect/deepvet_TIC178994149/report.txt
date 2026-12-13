@@ -25,6 +25,8 @@ Star: Teff=3320.0 K, R=0.48247099 Rsun, logg=4.75278997, RA=69.7620594438859, De
 
 6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
 Target Gaia DR3 4879180296770956416: G=14.83, RUWE=1.12 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
+  close-companion signs: astrometric_excess_noise=0.074 mas (sig 1.9; above 2 is significant), ipd_frac_multi_peak=0% (above ~2% = Gaia often saw two peaks), ipd_gof_harmonic_amplitude=0.009 (above ~0.1 = elongated image), duplicated_source=False
+  VERDICT: no sign of a close companion in Gaia
   gaiadr3.vari_classifier_result: NOT LISTED
   gaiadr3.vari_eclipsing_binary: NOT LISTED
 Neighbours within 126" (6 TESS pixels): 18; bright enough to fake the dip: 7
