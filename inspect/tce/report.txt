@@ -1,0 +1,6 @@
+Searching SPOC TCE tables for [178994149, 208572734]
+
+134 TCE tables found at https://archive.stsci.edu/missions/tess/catalogs/tce/
+
+tess2026005143517-s0099-s0099_dvr-tcestats.csv:
+   ticid=208572734; tce_plnt_num=1; tce_period=25.251200000000001; tce_duration=3.9260799999999998; tce_depth=2351.3499999999999; tce_num_transits=2; tce_model_snr=12.549110000000001; tce_sradius=2.2084899999999998; tce_sradius_err=0.0; tce_sradius_prov=TIC8.2; tcet_period=25.202766418456999; tcet_period_err=-1.0; tcet_duration=2.0101830107603198; tcet_duration_err=-1.0; tcet_depth=1701.11071614875; tcet_depth_err=-1.0; wst_depth=336.83859999999999; tce_ws_mesmedian=0.0171292; tce_ws_mesmad=0.52382079999999998; tce_ws_maxmes=2.6932499999999999; tce_ws_minmes=-2.960969; tce_ws_maxmesd=-0.28475; tce_ws_minmesd=-0.21669; boot_mesthresh=4.217562; boot_mesmean=1.8902239999999999; boot_messtd=0.43518109999999999
