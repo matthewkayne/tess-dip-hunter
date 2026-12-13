@@ -1,0 +1,45 @@
+name: Deep vet
+
+on:
+  workflow_dispatch:
+    inputs:
+      tic: { description: "TIC number", required: true }
+      t0: { description: "Mid-transit time (BTJD)", required: true }
+      duration_h: { description: "Dip duration (hours)", required: true }
+      period: { description: "Period in days (0 if single transit)", required: false, default: "0" }
+
+permissions:
+  contents: write
+
+jobs:
+  deepvet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { PYTHONWARNINGS: ignore, MPLBACKEND: Agg }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt scipy
+      - name: Deep vet
+        env:
+          TIC: ${{ github.event.inputs.tic }}
+          T0: ${{ github.event.inputs.t0 }}
+          DUR: ${{ github.event.inputs.duration_h }}
+          PER: ${{ github.event.inputs.period }}
+        run: python deep_vet.py "$TIC" "$T0" "$DUR" "$PER"
+      - name: Publish to results branch
+        if: always()
+        env: { TIC: "${{ github.event.inputs.tic }}" }
+        run: |
+          git config --global user.name "tess-hunter-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf rb
+            git clone -q --depth 1 --branch results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rb
+            mkdir -p rb/inspect && rm -rf "rb/inspect/deepvet_TIC$TIC" && cp -r "$GITHUB_WORKSPACE/inspect/deepvet_TIC$TIC" rb/inspect/ || true
+            cd rb && git add -A && git commit -qm "deep vet TIC $TIC" || { cd ..; break; }
+            if git push -q origin results; then cd ..; break; fi
+            cd ..; sleep $((attempt * 7))
+          done
