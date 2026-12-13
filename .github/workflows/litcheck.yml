@@ -1,0 +1,81 @@
+name: Literature check
+
+on:
+  workflow_dispatch:
+    inputs:
+      tics: { description: "TIC numbers, space separated", required: true }
+      arxiv: { description: "arXiv IDs to search, space separated", required: true }
+      dataverse: { description: "Dataverse DOIs (doi:...), space separated", required: false, default: "" }
+
+permissions:
+  contents: write
+
+jobs:
+  lit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Search papers and data
+        env:
+          TICS: ${{ github.event.inputs.tics }}
+          ARXIV: ${{ github.event.inputs.arxiv }}
+          DV: ${{ github.event.inputs.dataverse }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && R="$RUNNER_TEMP/out/report.txt"
+          echo "Literature check for TICs: $TICS" > "$R"
+          for a in $ARXIV; do
+            d="$RUNNER_TEMP/arx_$a"; mkdir -p "$d"; cd "$d"
+            curl -sL -A "tess-dip-hunter literature check" -o src "https://arxiv.org/e-print/$a" || true
+            (tar xzf src 2>/dev/null || tar xf src 2>/dev/null || gunzip -c src > main.tex 2>/dev/null) || true
+            echo "" >> "$R"; echo "== arXiv $a: $(find . -type f | wc -l) files, $(du -sh . | cut -f1)" >> "$R"
+            find . -type f | head -40 >> "$R"
+            for t in $TICS; do
+              echo "-- search $t:" >> "$R"
+              grep -rIl "$t" . >> "$R" 2>/dev/null || true
+              grep -rIh "$t" . 2>/dev/null | head -5 >> "$R" || true
+              for gz in $(find . -name "*.gz" -o -name "*.tar"); do zgrep -l "$t" "$gz" >> "$R" 2>/dev/null || true; done
+            done
+            cd "$RUNNER_TEMP"
+          done
+          for doi in $DV; do
+            echo "" >> "$R"; echo "== Dataverse $doi" >> "$R"
+            curl -sL "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=$doi" -o dv.json || true
+            python3 - "$TICS" >> "$R" <<'PY'
+          import json, sys, urllib.request
+          tics = sys.argv[1].split()
+          try:
+              js = json.load(open("dv.json"))
+              files = js["data"]["latestVersion"]["files"]
+          except Exception as e:
+              print("could not read dataset:", e); sys.exit(0)
+          print(f"{len(files)} files")
+          for f in files:
+              df = f["dataFile"]; name = df.get("filename", "")
+              hit = [t for t in tics if t in name]
+              if hit or name.lower().endswith((".csv", ".txt", ".tab", ".dat", ".fits")):
+                  print("  ", name, df.get("filesize"), "HIT" if hit else "")
+              if name.lower().endswith((".csv", ".txt", ".tab", ".dat")) and df.get("filesize", 0) < 200_000_000:
+                  try:
+                      data = urllib.request.urlopen(f"https://dataverse.harvard.edu/api/access/datafile/{df['id']}", timeout=300).read().decode("utf-8", "replace")
+                      for t in tics:
+                          rows = [l for l in data.splitlines() if t in l]
+                          print(f"      {t}: {len(rows)} rows", rows[:3])
+                  except Exception as e:
+                      print("      download failed", e)
+          PY
+          done
+          cat "$R"
+      - name: Publish
+        if: always()
+        run: |
+          git config --global user.name "tess-hunter-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf rb
+            git clone -q --depth 1 --branch results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rb
+            mkdir -p rb/inspect/litcheck && cp "$RUNNER_TEMP/out/report.txt" rb/inspect/litcheck/ || true
+            cd rb && git add -A && git commit -qm "literature check" || { cd ..; break; }
+            if git push -q origin results; then cd ..; break; fi
+            cd ..; sleep $((attempt * 7))
+          done
