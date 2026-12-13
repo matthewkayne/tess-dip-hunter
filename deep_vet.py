@@ -136,6 +136,8 @@ def gaia_checks(ra, dec, depth, lines):
     from astroquery.gaia import Gaia
     r = 126 / 3600
     q = f"""SELECT source_id, ra, dec, phot_g_mean_mag, ruwe, non_single_star, phot_variable_flag,
+            astrometric_excess_noise, astrometric_excess_noise_sig, ipd_frac_multi_peak,
+            ipd_gof_harmonic_amplitude, ipd_frac_odd_win, duplicated_source,
             DISTANCE(POINT(ra, dec), POINT({ra}, {dec})) * 3600 AS sep
             FROM gaiadr3.gaia_source
             WHERE 1 = CONTAINS(POINT(ra, dec), CIRCLE({ra}, {dec}, {r}))
@@ -146,6 +148,26 @@ def gaia_checks(ra, dec, depth, lines):
     lines.append(f"Target Gaia DR3 {int(tgt.source_id)}: G={tgt.phot_g_mean_mag:.2f}, RUWE={tgt.ruwe:.2f} "
                  f"(above 1.4 hints at an unseen companion), non_single_star={tgt.non_single_star}, "
                  f"variable_flag={tgt.phot_variable_flag}")
+    lines.append(f"  close-companion signs: astrometric_excess_noise={tgt.astrometric_excess_noise:.3f} mas "
+                 f"(sig {tgt.astrometric_excess_noise_sig:.1f}; above 2 is significant), "
+                 f"ipd_frac_multi_peak={tgt.ipd_frac_multi_peak}% (above ~2% = Gaia often saw two peaks), "
+                 f"ipd_gof_harmonic_amplitude={tgt.ipd_gof_harmonic_amplitude:.3f} (above ~0.1 = elongated image), "
+                 f"duplicated_source={tgt.duplicated_source}")
+    flags = []
+    if not np.isfinite(tgt.ruwe):
+        flags.append("no RUWE (Gaia could not fit a single-star solution)")
+    elif tgt.ruwe > 1.4:
+        flags.append("RUWE above 1.4")
+    if tgt.astrometric_excess_noise_sig > 2:
+        flags.append("significant astrometric excess noise")
+    if tgt.ipd_frac_multi_peak > 2:
+        flags.append("double image in Gaia scans")
+    if tgt.ipd_gof_harmonic_amplitude > 0.1:
+        flags.append("elongated Gaia image")
+    if tgt.duplicated_source:
+        flags.append("duplicated source")
+    lines.append("  VERDICT: " + ("CLOSE COMPANION LIKELY: " + "; ".join(flags) if flags
+                                  else "no sign of a close companion in Gaia"))
     for table in ("gaiadr3.vari_classifier_result", "gaiadr3.vari_eclipsing_binary"):
         try:
             res = Gaia.launch_job(f"SELECT * FROM {table} WHERE source_id = {int(tgt.source_id)}").get_results()

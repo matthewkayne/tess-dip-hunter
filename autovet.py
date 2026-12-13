@@ -377,6 +377,31 @@ def main():
         # 3. neighbours
         signal.alarm(300)
         try:
+            try:
+                from astroquery.gaia import Gaia
+                cc = Gaia.launch_job(
+                    "SELECT TOP 1 ruwe, astrometric_excess_noise_sig, ipd_frac_multi_peak, "
+                    "ipd_gof_harmonic_amplitude, duplicated_source FROM gaiadr3.gaia_source "
+                    f"WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE({r.ra},{r.dec},{3/3600})) "
+                    "ORDER BY phot_g_mean_mag").get_results()
+                if len(cc):
+                    g = cc[0]
+                    bad = []
+                    if not np.isfinite(float(g["ruwe"])) or float(g["ruwe"]) > 1.4:
+                        bad.append("RUWE")
+                    if float(g["astrometric_excess_noise_sig"]) > 2:
+                        bad.append("excess noise")
+                    if float(g["ipd_frac_multi_peak"]) > 2:
+                        bad.append("double image")
+                    if float(g["ipd_gof_harmonic_amplitude"]) > 0.1:
+                        bad.append("elongated image")
+                    if bool(g["duplicated_source"]):
+                        bad.append("duplicated")
+                    row["gaia_companion_flags"] = ",".join(bad)
+                    if bad:
+                        caution.append("Gaia shows signs of a close companion star (" + ", ".join(bad) + ")")
+            except Exception as e:
+                row["gaia_companion_error"] = str(e)[:80]
             nb = retry(lambda: gaia_neighbours(r.ra, r.dec))
             tg = nb.iloc[0].phot_g_mean_mag
             oth = nb.iloc[1:]
