@@ -1,0 +1,35 @@
+name: NASA pipeline check
+
+on:
+  workflow_dispatch:
+    inputs:
+      tics: { description: "TIC numbers, space separated", required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  tce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Search TCE tables
+        env: { TICS: "${{ github.event.inputs.tics }}" }
+        run: python tce_check.py $TICS
+      - name: Publish to results branch
+        if: always()
+        run: |
+          git config --global user.name "tess-hunter-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5; do
+            rm -rf rb
+            git clone -q --depth 1 --branch results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rb
+            mkdir -p rb/inspect && rm -rf rb/inspect/tce && cp -r "$GITHUB_WORKSPACE/inspect/tce" rb/inspect/ || true
+            cd rb && git add -A && git commit -qm "TCE check" || { cd ..; break; }
+            if git push -q origin results; then cd ..; break; fi
+            cd ..; sleep $((attempt * 7))
+          done
