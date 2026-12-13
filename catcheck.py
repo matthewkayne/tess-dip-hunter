@@ -24,6 +24,15 @@ named = {"VSX": "B/vsx/vsx", "ATLAS variables": "J/AJ/156/241", "ASAS-SN variabl
          "ZTF periodic variables": "J/ApJS/249/18", "Gaia DR3 vari classifier": "I/358/vclassre",
          "Gaia DR3 eclipsing binaries": "I/358/veb", "TESS EB catalogue": "J/ApJS/258/16",
          "CRTS variables": "J/ApJS/213/9", "WISE variables": "J/ApJS/256/40", "SIMBAD-like GCVS": "B/gcvs"}
+ctrl = SkyCoord("03 08 10.13 +40 57 20.3", unit=(u.hourangle, u.deg))
+for server in ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu"]:
+    try:
+        v.VIZIER_SERVER = server
+        rc = v.query_region(ctrl, radius=10 * u.arcsec, catalog="B/vsx/vsx")
+        p(f"CONTROL (Algol in VSX via {server}): {sum(len(t) for t in rc)} matches (should be 1 or more)")
+        break
+    except Exception as e:
+        p(f"control on {server}: error {str(e)[:80]}")
 p("\nNamed variable-star catalogues:")
 for label, cat in named.items():
     for server in ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu"]:
@@ -62,9 +71,12 @@ try:
     p("\nGaia DR4 tables available:", len(dr4))
     p([t for t in dr4 if "vari" in t or "nss" in t])
     j = Gaia.launch_job(
-        "SELECT TOP 5 source_id, ra, dec, phot_g_mean_mag, ruwe, phot_variable_flag, non_single_star "
+        "SELECT TOP 5 * "
         f"FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE({ra},{dec},{rad/3600}))").get_results()
-    p("\nGaia DR4 sources within radius:\n", j)
+    p("\nGaia DR4 sources within radius:", len(j))
+    for col in ["source_id", "phot_g_mean_mag", "ruwe", "phot_variable_flag", "non_single_star", "has_epoch_photometry"]:
+        if col in j.colnames:
+            p("   ", col, list(j[col]))
     for sid in j["source_id"]:
         for t in [x for x in dr4 if x.startswith("gaiadr4.vari") or x.startswith("gaiadr4.nss")]:
             try:
