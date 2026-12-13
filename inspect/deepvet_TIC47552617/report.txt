@@ -1,0 +1,42 @@
+DEEP VET  TIC 47552617  T0=3913.0225  duration=3.0 h  period=None
+
+Light curves: s2 TESS-SPOC, s29 TESS-SPOC, s69 TESS-SPOC, s96 SPOC
+Star: Teff=6323.0 K, R=1.50990999 Rsun, logg=4.17708015, RA=344.316302230011, Dec=-29.362512266391
+
+1. EVERY PREDICTED TRANSIT
+   sector author   time        in-pts  depth(ppm)  +/-   sigma
+   s96   SPOC        3913.023     72       1922     165   11.7
+
+3. SHAPE (trapezoid fit)
+   depth 2078 ppm, total duration 2.70 h, flat-bottom fraction 0.63 (U-shaped: planet-like)
+
+4. STAR DENSITY vs DIP LENGTH
+   star mass from logg and radius: 1.25 Msun
+   radius ratio ~0.046 -> object ~0.67 Jupiter widths (more if grazing)
+   if the orbit were  10 days, a central dip would last 5.7 h
+   if the orbit were  20 days, a central dip would last 7.2 h
+   if the orbit were  50 days, a central dip would last 9.8 h
+   if the orbit were 100 days, a central dip would last 12.3 h
+   if the orbit were 300 days, a central dip would last 17.8 h
+   observed 2.7 h -> the orbit is at least the period whose central duration matches
+
+5. PIXELS AT EVERY TRANSIT (where did the light go?)
+   s96 3913.023 (pixel file): lost light -1.8 sigma, 4.56 px from target  (too faint to locate)
+
+6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
+Target Gaia DR3 6606157749951602304: G=10.95, RUWE=1.11 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
+  close-companion signs: astrometric_excess_noise=0.136 mas (sig 22.7; above 2 is significant), ipd_frac_multi_peak=0% (above ~2% = Gaia often saw two peaks), ipd_gof_harmonic_amplitude=0.018 (above ~0.1 = elongated image), duplicated_source=False
+  VERDICT: CLOSE COMPANION LIKELY: significant astrometric excess noise
+  gaiadr3.vari_classifier_result: NOT LISTED
+  gaiadr3.vari_eclipsing_binary: NOT LISTED
+Neighbours within 126" (6 TESS pixels): 25; bright enough to fake the dip: 2
+  Gaia 6606157612512648960  G=14.19  105.4" away (5.02 px)  would need a 4.3% eclipse
+  Gaia 6606161117206037504  G=16.44  108.1" away (5.15 px)  would need a 32.7% eclipse
+
+7. PULSATION / ROTATION (periodogram of the raw light curve)
+     0.190 cycles/day  (period 126.38 h)  amplitude     159 ppm
+     0.130 cycles/day  (period 184.69 h)  amplitude     157 ppm
+     2.289 cycles/day  (period  10.49 h)  amplitude     126 ppm
+     1.449 cycles/day  (period  16.56 h)  amplitude     122 ppm
+    49.767 cycles/day  (period   0.48 h)  amplitude     114 ppm
+   (delta Scuti pulsation shows as peaks above ~5 cycles/day; compare amplitudes with the dip depth)
