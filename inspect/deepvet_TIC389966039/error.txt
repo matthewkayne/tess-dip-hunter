@@ -1,0 +1,51 @@
+Traceback (most recent call last):
+  File "/home/runner/work/tess-dip-hunter/tess-dip-hunter/deep_vet.py", line 409, in <module>
+    main()
+  File "/home/runner/work/tess-dip-hunter/tess-dip-hunter/deep_vet.py", line 197, in main
+    lcs = load_all(lk, tic)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tess-dip-hunter/tess-dip-hunter/deep_vet.py", line 51, in load_all
+    sr = retry(lambda: lk.search_lightcurve(f"TIC {tic}"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tess-dip-hunter/tess-dip-hunter/deep_vet.py", line 42, in retry
+    return fn()
+           ^^^^
+  File "/home/runner/work/tess-dip-hunter/tess-dip-hunter/deep_vet.py", line 51, in <lambda>
+    sr = retry(lambda: lk.search_lightcurve(f"TIC {tic}"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/memoization/caching/plain_cache.py", line 42, in wrapper
+    result = user_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/lightkurve/search.py", line 833, in search_lightcurve
+    return _search_products(
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/lightkurve/search.py", line 1019, in _search_products
+    products = Observations.get_product_list(observations)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/utils/class_or_instance.py", line 25, in f
+    return self.fn(obj, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/utils/process_asyncs.py", line 28, in newmethod
+    response = getattr(self, async_method_name)(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/utils/class_or_instance.py", line 25, in f
+    return self.fn(obj, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/mast/observations.py", line 633, in get_product_list_async
+    results = utils._batched_request(
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/mast/utils.py", line 147, in _batched_request
+    resp = request_func(params)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/mast/observations.py", line 630, in _request_joined_obsid
+    return self._portal_api_connection.service_request_async(self._caom_products, pp)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/utils/class_or_instance.py", line 25, in f
+    return self.fn(obj, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/mast/discovery_portal.py", line 364, in service_request_async
+    response = self._request("POST", self.MAST_REQUEST_URL, data=req_string, headers=headers,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/mast/discovery_portal.py", line 188, in _request
+    raise TimeoutError("Timeout limit of {} exceeded.".format(self.TIMEOUT))
+TimeoutError: Timeout limit of 600 exceeded.
