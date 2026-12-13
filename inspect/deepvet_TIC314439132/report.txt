@@ -1,0 +1,303 @@
+DEEP VET  TIC 314439132  T0=3850.7084  duration=5.5 h  period=0.85403
+
+Light curves: s13 QLP, s66 QLP, s93 SPOC, s104 QLP
+Star: Teff=3371.0 K, R=0.66003603 Rsun, logg=4.60142994, RA=278.83921132809, Dec=-37.5717733726061
+
+1. EVERY PREDICTED TRANSIT
+   sector author   time        in-pts  depth(ppm)  +/-   sigma
+   s13   QLP         1654.143      9        nan     nan    nan
+   s13   QLP         1654.997      9     -24624   14289   -1.7
+   s13   QLP         1655.851      9      16411   62126    0.3
+   s13   QLP         1656.705      9      21962   59670    0.4
+   s13   QLP         1657.559      9      -1202    2382   -0.5
+   s13   QLP         1658.413      9       -709    1601   -0.4
+   s13   QLP         1659.267      9     -17812    4068   -4.4
+   s13   QLP         1660.121      9      26631    4549    5.9
+   s13   QLP         1660.975      9     -13342    2666   -5.0
+   s13   QLP         1661.830      9      -4944    2462   -2.0
+   s13   QLP         1662.684      9       4598    2969    1.5
+   s13   QLP         1663.538      9      -7912    2393   -3.3
+   s13   QLP         1664.392      9       7384    2091    3.5
+   s13   QLP         1665.246      7       -557    2102   -0.3
+   s13   QLP         1666.100      9      11017    1550    7.1
+   s13   QLP         1666.954      9      -6496    1993   -3.3
+   s13   QLP         1667.808      0   NO DATA (gap)
+   s13   QLP         1668.662      6       9158    2235    4.1
+   s13   QLP         1669.516      9        156    1826    0.1
+   s13   QLP         1670.370      9      -1884    1625   -1.2
+   s13   QLP         1671.224      9      11109    1564    7.1
+   s13   QLP         1672.078      8       2993    1690    1.8
+   s13   QLP         1672.932      9       -331    1253   -0.3
+   s13   QLP         1673.786      9      -2754    1274   -2.2
+   s13   QLP         1674.640      9       1073    1269    0.8
+   s13   QLP         1675.494      8       2420    1587    1.5
+   s13   QLP         1676.348      9       -735    1679   -0.4
+   s13   QLP         1677.202      9      -5204    1698   -3.1
+   s13   QLP         1678.056      9      -6417    2591   -2.5
+   s13   QLP         1678.910      9       8784    3165    2.8
+   s13   QLP         1679.764      9      -5799    2539   -2.3
+   s13   QLP         1680.618      9      -9474    1869   -5.1
+   s13   QLP         1681.472      9      -1358    2200   -0.6
+   s13   QLP         1682.326      6      -8982    2939   -3.1
+   s66   QLP         3097.454      0   NO DATA (gap)
+   s66   QLP         3098.308     80       8142    2386    3.4
+   s66   QLP         3099.162     79     -12713    2208   -5.8
+   s66   QLP         3100.016     79       1232    1663    0.7
+   s66   QLP         3100.870     79       5726    1804    3.2
+   s66   QLP         3101.724     79     -11115    1783   -6.2
+   s66   QLP         3102.578     79     -10131    1535   -6.6
+   s66   QLP         3103.432     79        198    1485    0.1
+   s66   QLP         3104.286     78       2114    1449    1.5
+   s66   QLP         3105.140     53     -14626    1804   -8.1
+   s66   QLP         3105.994     79        631    1669    0.4
+   s66   QLP         3106.848     78     -21246    1993  -10.7
+   s66   QLP         3107.702     79       8296    6028    1.4
+   s66   QLP         3108.556     80    -405623    9763  -41.5
+   s66   QLP         3109.410     80      -6678    8650   -0.8
+   s66   QLP         3110.264     80      10845    2381    4.6
+   s66   QLP         3111.118     79       6966    2266    3.1
+   s66   QLP         3111.972     43       6731    2501    2.7
+   s66   QLP         3112.826     79      -6121    1924   -3.2
+   s66   QLP         3113.681     79     -25714    2013  -12.8
+   s66   QLP         3114.535     79      -7660    1960   -3.9
+   s66   QLP         3115.389     79       7130    1800    4.0
+   s66   QLP         3116.243     79      10835    1441    7.5
+   s66   QLP         3117.097     79      -9948    1403   -7.1
+   s66   QLP         3117.951     78      -8295    1523   -5.4
+   s66   QLP         3118.805     73      -3520    1740   -2.0
+   s66   QLP         3119.659     79      18670    1533   12.2
+   s66   QLP         3120.513     79      -1819    1537   -1.2
+   s66   QLP         3121.367     80      10197    2404    4.2
+   s66   QLP         3122.221     80      -6410    4792   -1.3
+   s66   QLP         3123.075     79    -549515   28019  -19.6
+   s66   QLP         3123.929     80      -5638   36079   -0.2
+   s93   SPOC        3830.212     61     -29080    1705  -17.1
+   s93   SPOC        3831.066    132      -3371    1148   -2.9
+   s93   SPOC        3831.920    132      15640    1084   14.4
+   s93   SPOC        3832.774    132         22    1061    0.0
+   s93   SPOC        3833.628    132     -11580    1022  -11.3
+   s93   SPOC        3834.482    132        912    1016    0.9
+   s93   SPOC        3835.336    132       2689    1034    2.6
+   s93   SPOC        3836.190    132      -2377    1055   -2.3
+   s93   SPOC        3837.044    132       6817    1000    6.8
+   s93   SPOC        3837.898    131     -15878    1062  -14.9
+   s93   SPOC        3838.752    132        476    1106    0.4
+   s93   SPOC        3839.606    132       7840    1771    4.4
+   s93   SPOC        3840.460    132     -29477    1751  -16.8
+   s93   SPOC        3841.314    132      -9079    1029   -8.8
+   s93   SPOC        3842.168      0   NO DATA (gap)
+   s93   SPOC        3843.022      0   NO DATA (gap)
+   s93   SPOC        3843.876    132      19400    1603   12.1
+   s93   SPOC        3844.730    132     -11866    1501   -7.9
+   s93   SPOC        3845.584    132       -884    1066   -0.8
+   s93   SPOC        3846.438    132       3132    1055    3.0
+   s93   SPOC        3847.292    132      11253    1193    9.4
+   s93   SPOC        3848.146    132      -9583    1220   -7.9
+   s93   SPOC        3849.000    132     -18595    1308  -14.2
+   s93   SPOC        3849.854     48       9671    2159    4.5
+   s93   SPOC        3850.708    132      61408    1670   36.8
+   s93   SPOC        3851.562    132     -25708    1646  -15.6
+   s93   SPOC        3852.416    132     -22086    1307  -16.9
+   s93   SPOC        3853.270    132      10182    1294    7.9
+   s93   SPOC        3854.125    132        307     992    0.3
+   s93   SPOC        3854.979     50      20074    1595   12.6
+   s104  QLP         4178.656     69      14275    1934    7.4
+   s104  QLP         4179.510     79      22226    1523   14.6
+   s104  QLP         4180.364     79       3439    1268    2.7
+   s104  QLP         4181.218     79      -7806    1196   -6.5
+   s104  QLP         4182.072     80       6256     980    6.4
+   s104  QLP         4182.926     80      -2929     973   -3.0
+   s104  QLP         4183.780     80       4415    1010    4.4
+   s104  QLP         4184.634     79      -2028    1060   -1.9
+   s104  QLP         4185.488     79      -3210    1132   -2.8
+   s104  QLP         4186.342     79     -15728    1081  -14.6
+   s104  QLP         4187.196     79      -1958    1030   -1.9
+   s104  QLP         4188.050     79      -4205    1047   -4.0
+   s104  QLP         4188.904     79      -4365    1084   -4.0
+   s104  QLP         4189.758     79      -8218    1130   -7.3
+   s104  QLP         4190.612     79       8225    5467    1.5
+   s104  QLP         4191.466     17   -3850706  305193  -12.6
+   s104  QLP         4192.320     79     131891  7184284    0.0
+   s104  QLP         4193.174     79     171000  5254169    0.0
+   s104  QLP         4194.028     79      -5026    2107   -2.4
+   s104  QLP         4194.882     79       6162    1120    5.5
+   s104  QLP         4195.737     79      -7550    1195   -6.3
+   s104  QLP         4196.591     80     -12619    1246  -10.1
+   s104  QLP         4197.445     80     -13130    1290  -10.2
+   s104  QLP         4198.299     80      -6688    1281   -5.2
+   s104  QLP         4199.153     79      -1557    1199   -1.3
+   s104  QLP         4200.007     79      13666    1088   12.6
+   s104  QLP         4200.861     79      22768    1172   19.4
+   s104  QLP         4201.715     79      -1987    1138   -1.7
+   s104  QLP         4202.569     79     -34968    1786  -19.6
+   s104  QLP         4203.423     79       7761    1838    4.2
+   s104  QLP         4204.277     79      52726   50182    1.1
+   s104  QLP         4205.131      4     973274  320463    3.0
+
+2. FOLDED ON THE PERIOD
+   primary depth -14257 +/- 60130 ppm (-0.2 sigma)
+   dip at half-phase (secondary eclipse, or real period = P/2): -101626 +/- 4308 ppm (-23.6 sigma)
+   odd transits -21751 +/- 123045, even -7002 +/- 2584 ppm (difference 0.1 sigma)
+
+3. SHAPE (trapezoid fit)
+   depth 0 ppm, total duration 0.90 h, flat-bottom fraction 0.18 (V-shaped: grazing, common for eclipsing binaries)
+
+4. STAR DENSITY vs DIP LENGTH
+   star mass from logg and radius: 0.63 Msun
+   radius ratio ~0.001 -> object ~0.01 Jupiter widths (more if grazing)
+   longest possible dip for this orbit (dead-centre crossing): 1.3 h; observed 0.9 h
+   implied impact parameter b ~ 0.74 (above ~0.9 = grazing; grazing transits are V-shaped and the true object can be larger than it looks)
+
+5. PIXELS AT EVERY TRANSIT (where did the light go?)
+   s13 1654.143: not enough frames
+   s13 1654.997: not enough frames
+   s13 1655.851: not enough frames
+   s13 1656.705: not enough frames
+   s13 1657.559: not enough frames
+   s13 1658.413 (full-frame cutout): lost light 1.6 sigma, 4.28 px from target  (too faint to locate)
+   s13 1659.267 (full-frame cutout): lost light 3.4 sigma, 3.41 px from target  (too faint to locate)
+   s13 1660.121 (full-frame cutout): lost light 8.2 sigma, 0.33 px from target
+   s13 1660.975 (full-frame cutout): lost light -0.2 sigma, 4.57 px from target  (too faint to locate)
+   s13 1661.830 (full-frame cutout): lost light -3.3 sigma, nan px from target  (too faint to locate)
+   s13 1662.684 (full-frame cutout): lost light -1.4 sigma, 0.36 px from target  (too faint to locate)
+   s13 1663.538 (full-frame cutout): lost light 1.5 sigma, 4.38 px from target  (too faint to locate)
+   s13 1664.392 (full-frame cutout): lost light 0.6 sigma, 4.19 px from target  (too faint to locate)
+   s13 1665.246 (full-frame cutout): lost light 0.6 sigma, 4.90 px from target  (too faint to locate)
+   s13 1666.100 (full-frame cutout): lost light 0.5 sigma, 4.35 px from target  (too faint to locate)
+   s13 1666.954 (full-frame cutout): lost light 0.7 sigma, 4.32 px from target  (too faint to locate)
+   s13 1668.662 (full-frame cutout): lost light 26.0 sigma, 4.41 px from target
+   s13 1669.516 (full-frame cutout): lost light -4.9 sigma, nan px from target  (too faint to locate)
+   s13 1670.370 (full-frame cutout): lost light 10.3 sigma, 3.88 px from target
+   s13 1671.224 (full-frame cutout): lost light 3.4 sigma, 3.89 px from target  (too faint to locate)
+   s13 1672.078 (full-frame cutout): lost light -1.4 sigma, nan px from target  (too faint to locate)
+   s13 1672.932 (full-frame cutout): lost light -10.3 sigma, nan px from target  (too faint to locate)
+   s13 1673.786 (full-frame cutout): lost light -7.6 sigma, nan px from target  (too faint to locate)
+   s13 1674.640 (full-frame cutout): lost light -3.5 sigma, nan px from target  (too faint to locate)
+   s13 1675.494 (full-frame cutout): lost light 5.5 sigma, 3.96 px from target
+   s13 1676.348 (full-frame cutout): lost light 8.5 sigma, 3.91 px from target
+   s13 1677.202 (full-frame cutout): lost light 0.2 sigma, 4.41 px from target  (too faint to locate)
+   s13 1678.056 (full-frame cutout): lost light -0.7 sigma, 4.80 px from target  (too faint to locate)
+   s13 1678.910 (full-frame cutout): lost light -1.5 sigma, 4.22 px from target  (too faint to locate)
+   s13 1679.764 (full-frame cutout): lost light 2.0 sigma, 4.20 px from target  (too faint to locate)
+   s13 1680.618 (full-frame cutout): lost light -0.2 sigma, 3.24 px from target  (too faint to locate)
+   s13 1681.472 (full-frame cutout): lost light 1.2 sigma, 4.07 px from target  (too faint to locate)
+   s13 1682.326 (full-frame cutout): lost light -26.7 sigma, 5.23 px from target  (too faint to locate)
+   s66 3098.308 (full-frame cutout): lost light 4.0 sigma, 4.77 px from target  (too faint to locate)
+   s66 3099.162 (full-frame cutout): lost light 1.5 sigma, 6.05 px from target  (too faint to locate)
+   s66 3100.016 (full-frame cutout): lost light -0.3 sigma, 3.48 px from target  (too faint to locate)
+   s66 3100.870 (full-frame cutout): lost light 7.8 sigma, 0.08 px from target
+   s66 3101.724 (full-frame cutout): lost light 4.8 sigma, 5.49 px from target  (too faint to locate)
+   s66 3102.578 (full-frame cutout): lost light -0.4 sigma, 3.27 px from target  (too faint to locate)
+   s66 3103.432 (full-frame cutout): lost light 3.0 sigma, 5.66 px from target  (too faint to locate)
+   s66 3104.286 (full-frame cutout): lost light 1.8 sigma, 5.72 px from target  (too faint to locate)
+   s66 3105.140 (full-frame cutout): lost light 12.8 sigma, 4.90 px from target
+   s66 3105.994 (full-frame cutout): lost light 7.0 sigma, 4.81 px from target
+   s66 3106.848 (full-frame cutout): lost light -64.4 sigma, nan px from target  (too faint to locate)
+   s66 3107.702: not enough frames
+   s66 3108.556: not enough frames
+   s66 3109.410: not enough frames
+   s66 3110.264 (full-frame cutout): lost light 6.5 sigma, 4.36 px from target
+   s66 3111.118 (full-frame cutout): lost light 4.9 sigma, 4.51 px from target  (too faint to locate)
+   s66 3111.972 (full-frame cutout): lost light 16.3 sigma, 4.44 px from target
+   s66 3112.826 (full-frame cutout): lost light 0.4 sigma, 5.17 px from target  (too faint to locate)
+   s66 3113.681 (full-frame cutout): lost light 1.8 sigma, 5.75 px from target  (too faint to locate)
+   s66 3114.535 (full-frame cutout): lost light 0.6 sigma, 5.58 px from target  (too faint to locate)
+   s66 3115.389 (full-frame cutout): lost light 5.1 sigma, 0.12 px from target
+   s66 3116.243 (full-frame cutout): lost light 0.8 sigma, 5.87 px from target  (too faint to locate)
+   s66 3117.097 (full-frame cutout): lost light 2.1 sigma, 5.50 px from target  (too faint to locate)
+   s66 3117.951 (full-frame cutout): lost light 1.6 sigma, 4.52 px from target  (too faint to locate)
+   s66 3118.805 (full-frame cutout): lost light -0.9 sigma, 5.72 px from target  (too faint to locate)
+   s66 3119.659 (full-frame cutout): lost light 8.8 sigma, 4.67 px from target
+   s66 3120.513 (full-frame cutout): lost light 10.0 sigma, 4.65 px from target
+   s66 3121.367 (full-frame cutout): lost light -35.9 sigma, nan px from target  (too faint to locate)
+   s66 3122.221: not enough frames
+   s66 3123.075: not enough frames
+   s66 3123.929: not enough frames
+   s93 3830.212 (pixel file): lost light 20.1 sigma, 3.73 px from target
+   s93 3831.066 (pixel file): lost light 17.8 sigma, 4.72 px from target
+   s93 3831.920 (pixel file): lost light 1.2 sigma, 4.23 px from target  (too faint to locate)
+   s93 3832.774 (pixel file): lost light 0.1 sigma, 5.24 px from target  (too faint to locate)
+   s93 3833.628 (pixel file): lost light 3.9 sigma, 5.61 px from target  (too faint to locate)
+   s93 3834.482 (pixel file): lost light 0.5 sigma, 4.09 px from target  (too faint to locate)
+   s93 3835.336 (pixel file): lost light 1.3 sigma, 5.24 px from target  (too faint to locate)
+   s93 3836.190 (pixel file): lost light -6.9 sigma, 6.03 px from target  (too faint to locate)
+   s93 3837.044 (pixel file): lost light 1.8 sigma, 4.38 px from target  (too faint to locate)
+   s93 3837.898 (pixel file): lost light 3.6 sigma, 5.32 px from target  (too faint to locate)
+   s93 3838.752 (pixel file): lost light 1.1 sigma, 4.18 px from target  (too faint to locate)
+   s93 3839.606 (pixel file): lost light 1.3 sigma, 5.81 px from target  (too faint to locate)
+   s93 3840.460 (pixel file): lost light -1.1 sigma, 5.86 px from target  (too faint to locate)
+   s93 3841.314 (pixel file): lost light 12.0 sigma, 4.61 px from target
+   s93 3843.876 (pixel file): lost light 14.3 sigma, 0.15 px from target
+   s93 3844.730 (pixel file): lost light 6.3 sigma, 4.60 px from target
+   s93 3845.584 (pixel file): lost light 1.0 sigma, 4.94 px from target  (too faint to locate)
+   s93 3846.438 (pixel file): lost light 2.3 sigma, 5.41 px from target  (too faint to locate)
+   s93 3847.292 (pixel file): lost light 7.3 sigma, 0.22 px from target
+   s93 3848.146 (pixel file): lost light -1.2 sigma, 4.30 px from target  (too faint to locate)
+   s93 3849.000 (pixel file): lost light 1.3 sigma, 4.68 px from target  (too faint to locate)
+   s93 3849.854 (pixel file): lost light 11.4 sigma, 5.61 px from target
+   s93 3850.708 (pixel file): lost light 39.4 sigma, 0.05 px from target
+   s93 3851.562 (pixel file): lost light 0.3 sigma, 4.05 px from target  (too faint to locate)
+   s93 3852.416 (pixel file): lost light 1.4 sigma, 5.61 px from target  (too faint to locate)
+   s93 3853.270 (pixel file): lost light 0.3 sigma, 5.71 px from target  (too faint to locate)
+   s93 3854.125 (pixel file): lost light 0.0 sigma, 3.64 px from target  (too faint to locate)
+   s93 3854.979 (pixel file): lost light 4.9 sigma, 5.27 px from target  (too faint to locate)
+   s104 4178.656 (full-frame cutout): lost light -170.7 sigma, nan px from target  (too faint to locate)
+   s104 4179.510 (full-frame cutout): lost light 15.0 sigma, 4.49 px from target
+   s104 4180.364 (full-frame cutout): lost light 9.2 sigma, 4.61 px from target
+   s104 4181.218 (full-frame cutout): lost light 2.5 sigma, 5.00 px from target  (too faint to locate)
+   s104 4182.072 (full-frame cutout): lost light 6.0 sigma, 0.15 px from target
+   s104 4182.926 (full-frame cutout): lost light 0.3 sigma, 4.13 px from target  (too faint to locate)
+   s104 4183.780 (full-frame cutout): lost light 1.0 sigma, 3.61 px from target  (too faint to locate)
+   s104 4184.634 (full-frame cutout): lost light 3.4 sigma, 4.99 px from target  (too faint to locate)
+   s104 4185.488 (full-frame cutout): lost light 2.0 sigma, 4.20 px from target  (too faint to locate)
+   s104 4186.342 (full-frame cutout): lost light 1.1 sigma, 4.77 px from target  (too faint to locate)
+   s104 4187.196 (full-frame cutout): lost light 0.7 sigma, 3.91 px from target  (too faint to locate)
+   s104 4188.050 (full-frame cutout): lost light 0.3 sigma, 4.05 px from target  (too faint to locate)
+   s104 4188.904 (full-frame cutout): lost light 1.0 sigma, 4.40 px from target  (too faint to locate)
+   s104 4189.758 (full-frame cutout): lost light 0.6 sigma, 3.94 px from target  (too faint to locate)
+   s104 4190.612 (full-frame cutout): lost light 10.3 sigma, 4.30 px from target
+   s104 4191.466: not enough frames
+   s104 4192.320: not enough frames
+   s104 4193.174: not enough frames
+   s104 4194.028 (full-frame cutout): lost light 5.1 sigma, 3.99 px from target
+   s104 4194.882 (full-frame cutout): lost light 2.3 sigma, 4.81 px from target  (too faint to locate)
+   s104 4195.737 (full-frame cutout): lost light 1.1 sigma, 5.08 px from target  (too faint to locate)
+   s104 4196.591 (full-frame cutout): lost light 1.2 sigma, 4.90 px from target  (too faint to locate)
+   s104 4197.445 (full-frame cutout): lost light 4.6 sigma, 4.72 px from target  (too faint to locate)
+   s104 4198.299 (full-frame cutout): lost light 1.3 sigma, 5.26 px from target  (too faint to locate)
+   s104 4199.153 (full-frame cutout): lost light 0.6 sigma, 3.94 px from target  (too faint to locate)
+   s104 4200.007 (full-frame cutout): lost light 11.1 sigma, 0.10 px from target
+   s104 4200.861 (full-frame cutout): lost light 5.5 sigma, 4.03 px from target
+   s104 4201.715 (full-frame cutout): lost light 0.9 sigma, 4.36 px from target  (too faint to locate)
+   s104 4202.569 (full-frame cutout): lost light -0.2 sigma, 3.95 px from target  (too faint to locate)
+   s104 4203.423 (full-frame cutout): lost light 6.4 sigma, 0.23 px from target
+   s104 4204.277 (full-frame cutout): lost light 12.6 sigma, 4.77 px from target
+   s104 4205.131: not enough frames
+
+6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
+Target Gaia DR3 6733045308825699328: G=14.54, RUWE=1.21 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
+  close-companion signs: astrometric_excess_noise=0.101 mas (sig 2.7; above 2 is significant), ipd_frac_multi_peak=0% (above ~2% = Gaia often saw two peaks), ipd_gof_harmonic_amplitude=0.086 (above ~0.1 = elongated image), duplicated_source=False
+  VERDICT: CLOSE COMPANION LIKELY: significant astrometric excess noise
+  gaiadr3.vari_classifier_result: NOT LISTED
+  gaiadr3.vari_eclipsing_binary: NOT LISTED
+Neighbours within 126" (6 TESS pixels): 693; bright enough to fake the dip: 693
+  Gaia 6733045308807256832  G=19.86    9.5" away (0.45 px)  would need a 0.1% eclipse
+  Gaia 6733045308808072064  G=20.01   11.3" away (0.54 px)  would need a 0.2% eclipse
+  Gaia 6733045308825696000  G=17.68   12.5" away (0.60 px)  would need a 0.0% eclipse
+  Gaia 6733045308810589952  G=20.75   13.2" away (0.63 px)  would need a 0.3% eclipse
+  Gaia 6733045308809945856  G=20.20   13.8" away (0.66 px)  would need a 0.2% eclipse
+  Gaia 6733045270156257792  G=18.22   16.3" away (0.77 px)  would need a 0.0% eclipse
+  Gaia 6733045308809945344  G=20.47   16.4" away (0.78 px)  would need a 0.2% eclipse
+  Gaia 6733045274449977600  G=20.18   16.5" away (0.78 px)  would need a 0.2% eclipse
+  Gaia 6733045308825696512  G=17.36   17.2" away (0.82 px)  would need a 0.0% eclipse
+  Gaia 6733045308810463104  G=20.98   17.4" away (0.83 px)  would need a 0.4% eclipse
+  Gaia 6733045270164634752  G=17.45   17.9" away (0.85 px)  would need a 0.0% eclipse
+  Gaia 6733045304520790144  G=17.46   17.9" away (0.85 px)  would need a 0.0% eclipse
+
+7. PULSATION / ROTATION (periodogram of the raw light curve)
+     0.270 cycles/day  (period  88.94 h)  amplitude   28511 ppm
+     0.210 cycles/day  (period 114.34 h)  amplitude   12304 ppm
+     0.330 cycles/day  (period  72.77 h)  amplitude   11901 ppm
+     0.430 cycles/day  (period  55.85 h)  amplitude    9675 ppm
+     0.120 cycles/day  (period 200.08 h)  amplitude    8140 ppm
+   (delta Scuti pulsation shows as peaks above ~5 cycles/day; compare amplitudes with the dip depth)
