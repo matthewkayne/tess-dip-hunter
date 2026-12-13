@@ -1,0 +1,41 @@
+all-catalogue search failed on vizier.cds.unistra.fr: 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+all-catalogue search failed on vizier.cfa.harvard.edu: 504 Server Error: Gateway Time-out for url: https://vizier.cfa.harvard.edu/viz-bin/votable
+all-catalogue search failed on vizier.iucaa.in: HTTPSConnectionPool(host='vizier.iucaa.in', port=443): Max retries exceeded with url: /viz-bin/votable (Caused by Connec
+
+Named variable-star catalogues:
+  VSX (B/vsx/vsx) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  VSX (B/vsx/vsx): 0 matches
+  ATLAS variables (J/AJ/156/241) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  ATLAS variables (J/AJ/156/241): 0 matches
+  ASAS-SN variables (II/366) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  ASAS-SN variables (II/366): 0 matches
+  ZTF periodic variables (J/ApJS/249/18) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  ZTF periodic variables (J/ApJS/249/18): 0 matches
+  Gaia DR3 vari classifier (I/358/vclassre) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  Gaia DR3 vari classifier (I/358/vclassre): 0 matches
+  Gaia DR3 eclipsing binaries (I/358/veb) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  Gaia DR3 eclipsing binaries (I/358/veb): 0 matches
+  TESS EB catalogue (J/ApJS/258/16) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  TESS EB catalogue (J/ApJS/258/16): 0 matches
+  CRTS variables (J/ApJS/213/9) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  CRTS variables (J/ApJS/213/9): 0 matches
+  WISE variables (J/ApJS/256/40) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  WISE variables (J/ApJS/256/40): 0 matches
+  SIMBAD-like GCVS (B/gcvs) on vizier.cds.unistra.fr: error 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votab
+  SIMBAD-like GCVS (B/gcvs): 0 matches
+VizieR tables with a source within 10.0 arcsec: 0
+SIMBAD error Unable to access the capabilities endpoint at:
+- https://simbad.cds.unistra.fr/simbad/sim-tap/capabilities: 404 Not Found
+- https://simbad.cds.unistra.fr/simbad/capabilities: 404 Not Found
+
+This could mean:
+1. The service URL is incorrect
+2. The service is temporarily unavailable
+3. The service doesn't support this protocol
+4. If a 503 was encountered, retry after the suggested delay.
+
+
+Gaia DR4 tables available: 120
+['gaiadr4.nss_acceleration_astro', 'gaiadr4.nss_acceleration_astro_supp', 'gaiadr4.nss_masses', 'gaiadr4.nss_masses_supp', 'gaiadr4.nss_multiple_orbits', 'gaiadr4.nss_multiple_orbits_supp', 'gaiadr4.nss_multiplicity', 'gaiadr4.nss_non_linear_spectro', 'gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0', 'gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23', 'gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0', 'gaiadr4.nss_resolved_pair', 'gaiadr4.nss_resolved_pair_supp', 'gaiadr4.nss_two_body_orbit', 'gaiadr4.nss_two_body_orbit_supp', 'gaiadr4.nss_vim_fl', 'gaiadr4.vari_agn', 'gaiadr4.vari_cepheid', 'gaiadr4.vari_classifier_feature', 'gaiadr4.vari_classifier_result', 'gaiadr4.vari_compact_companion', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.vari_flaring_star', 'gaiadr4.vari_gvd_classifier_feature', 'gaiadr4.vari_long_period_variable', 'gaiadr4.vari_microlensing', 'gaiadr4.vari_planetary_transit', 'gaiadr4.vari_pms_oscillator', 'gaiadr4.vari_rad_vel_statistics', 'gaiadr4.vari_rotation_modulation', 'gaiadr4.vari_rrlyrae', 'gaiadr4.vari_short_timescale', 'gaiadr4.vari_summary', 'gaiadr4.vari_unsupervised', 'gaiadr4.vari_yso']
+Gaia DR4 check error: Error 400: 
+Cannot parse query 'SELECT TOP 5 source_id, ra, dec, phot_g_mean_mag, ruwe, phot_variable_flag, non_single_star FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE(69.7620594,-29.32783,0.002777777777777778))' for job '74ace479-f699-11f1-8544-bc97e148b76b-O': 1 unresolved iden
