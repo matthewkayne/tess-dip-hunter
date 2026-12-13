@@ -55,8 +55,19 @@ jobs:
               if hit or name.lower().endswith((".csv", ".txt", ".tab", ".dat", ".fits")):
                   print("  ", name, df.get("filesize"), "HIT" if hit else "")
               if name.lower().endswith((".csv", ".txt", ".tab", ".dat")) and df.get("filesize", 0) < 200_000_000:
+                  data = None
+                  for q in ("?format=original", "", "?format=tab", "?gbrecs=true"):
+                      try:
+                          req = urllib.request.Request(f"https://dataverse.harvard.edu/api/access/datafile/{df['id']}{q}",
+                                                       headers={"User-Agent": "tess-dip-hunter literature check (github actions)"})
+                          data = urllib.request.urlopen(req, timeout=300).read().decode("utf-8", "replace")
+                          print(f"      fetched with '{q}'")
+                          break
+                      except Exception as e:
+                          print(f"      '{q}': {e}")
                   try:
-                      data = urllib.request.urlopen(f"https://dataverse.harvard.edu/api/access/datafile/{df['id']}", timeout=300).read().decode("utf-8", "replace")
+                      if data is None:
+                          raise RuntimeError("all download forms refused")
                       for t in tics:
                           rows = [l for l in data.splitlines() if t in l]
                           print(f"      {t}: {len(rows)} rows", rows[:3])
