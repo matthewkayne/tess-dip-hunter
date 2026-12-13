@@ -1,27 +1,47 @@
-DEEP VET  TIC 178994149  T0=3998.9107  duration=3.0 h  period=None
+DEEP VET  TIC 178994149  T0=3998.9107  duration=2.6 h  period=10.437
 
 Light curves: s98 SPOC, s106 SPOC, s107 SPOC
 Star: Teff=3320.0 K, R=0.48247099 Rsun, logg=4.75278997, RA=69.7620594438859, Dec=-29.3278300410873
 
 1. EVERY PREDICTED TRANSIT
    sector author   time        in-pts  depth(ppm)  +/-   sigma
-   s98   SPOC        3998.911     72      19117    1123   17.0
+   s98   SPOC        3988.474     10       5346    3427    1.6
+   s98   SPOC        3998.911     62      21218    1190   17.8
+   s98   SPOC        4009.348     63       9177    1279    7.2
+   s98   SPOC        4019.785      0   NO DATA (gap)
+   s98   SPOC        4030.222     62        835    1175    0.7
+   s98   SPOC        4040.659     62       -608    1254   -0.5
+   s106  SPOC        4238.962     62      -1306    1008   -1.3
+   s106  SPOC        4249.399      0   NO DATA (gap)
+   s106  SPOC        4259.836     54       1534    1102    1.4
+   s107  SPOC        4270.273     63       3032    1272    2.4
+   s107  SPOC        4280.710     62      -2156    1316   -1.6
+
+2. FOLDED ON THE PERIOD
+   primary depth 4025 +/- 427 ppm (9.4 sigma)
+   dip at half-phase (secondary eclipse, or real period = P/2): -272 +/- 541 ppm (-0.5 sigma)
+   odd transits 1768 +/- 532, even 7795 +/- 716 ppm (difference 6.8 sigma)
+   strongest dip elsewhere in the orbit: phase 0.170 at 3.9 sigma
 
 3. SHAPE (trapezoid fit)
-   depth 28436 ppm, total duration 2.59 h, flat-bottom fraction 0.27 (U-shaped: planet-like)
+   depth 6939 ppm, total duration 2.81 h, flat-bottom fraction 0.00 (V-shaped: grazing, common for eclipsing binaries)
 
 4. STAR DENSITY vs DIP LENGTH
    star mass from logg and radius: 0.48 Msun
-   radius ratio ~0.169 -> object ~0.79 Jupiter widths (more if grazing)
-   if the orbit were  10 days, a central dip would last 2.8 h
-   if the orbit were  20 days, a central dip would last 3.5 h
-   if the orbit were  50 days, a central dip would last 4.8 h
-   if the orbit were 100 days, a central dip would last 6.1 h
-   if the orbit were 300 days, a central dip would last 8.7 h
-   observed 2.6 h -> the orbit is at least the period whose central duration matches
+   radius ratio ~0.083 -> object ~0.39 Jupiter widths (more if grazing)
+   longest possible dip for this orbit (dead-centre crossing): 2.6 h; observed 2.8 h
+   implied impact parameter b ~ 0.00 (above ~0.9 = grazing; grazing transits are V-shaped and the true object can be larger than it looks)
 
 5. PIXELS AT EVERY TRANSIT (where did the light go?)
-   s98 3998.911 (pixel file): lost light 15.0 sigma, 0.40 px from target
+   s98 3988.474 (pixel file): lost light 2.0 sigma, 0.81 px from target  (too faint to locate)
+   s98 3998.911 (pixel file): lost light 16.5 sigma, 0.34 px from target
+   s98 4009.348 (pixel file): lost light 7.0 sigma, 0.25 px from target
+   s98 4030.222 (pixel file): lost light 1.1 sigma, 3.62 px from target  (too faint to locate)
+   s98 4040.659 (pixel file): lost light 1.8 sigma, 4.25 px from target  (too faint to locate)
+   s106 4238.962 (pixel file): lost light 0.5 sigma, 3.19 px from target  (too faint to locate)
+   s106 4259.836 (pixel file): lost light 2.1 sigma, 2.87 px from target  (too faint to locate)
+   s107 4270.273 (pixel file): lost light 0.3 sigma, 1.68 px from target  (too faint to locate)
+   s107 4280.710 (pixel file): lost light 5.1 sigma, 4.21 px from target
 
 6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
 Target Gaia DR3 4879180296770956416: G=14.83, RUWE=1.12 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
@@ -29,14 +49,19 @@ Target Gaia DR3 4879180296770956416: G=14.83, RUWE=1.12 (above 1.4 hints at an u
   VERDICT: no sign of a close companion in Gaia
   gaiadr3.vari_classifier_result: NOT LISTED
   gaiadr3.vari_eclipsing_binary: NOT LISTED
-Neighbours within 126" (6 TESS pixels): 18; bright enough to fake the dip: 7
-  Gaia 4879180331130693504  G=14.01   71.8" away (3.42 px)  would need a 4.2% eclipse
-  Gaia 4879177268817264896  G=18.16   83.5" away (3.98 px)  would need a 64.1% eclipse
-  Gaia 4879180395553471744  G=17.70   87.2" away (4.15 px)  would need a 43.0% eclipse
-  Gaia 4879180228051481216  G=16.23  109.8" away (5.23 px)  would need a 13.2% eclipse
-  Gaia 4879177131378306816  G=17.67  112.4" away (5.35 px)  would need a 41.8% eclipse
-  Gaia 4879180159332005248  G=15.00  112.6" away (5.36 px)  would need a 6.2% eclipse
-  Gaia 4879177131378306944  G=17.96  118.4" away (5.64 px)  would need a 53.8% eclipse
+Neighbours within 126" (6 TESS pixels): 18; bright enough to fake the dip: 13
+  Gaia 4879177376193193728  G=20.14   66.6" away (3.17 px)  would need a 93.3% eclipse
+  Gaia 4879177337536745472  G=19.31   69.9" away (3.33 px)  would need a 43.7% eclipse
+  Gaia 4879180331130693504  G=14.01   71.8" away (3.42 px)  would need a 1.0% eclipse
+  Gaia 4879177268817264896  G=18.16   83.5" away (3.98 px)  would need a 15.6% eclipse
+  Gaia 4879180155035287936  G=19.45   85.5" away (4.07 px)  would need a 49.8% eclipse
+  Gaia 4879180395553471744  G=17.70   87.2" away (4.15 px)  would need a 10.5% eclipse
+  Gaia 4879177307472254720  G=20.00  101.0" away (4.81 px)  would need a 82.1% eclipse
+  Gaia 4879177200097784320  G=19.53  108.4" away (5.16 px)  would need a 53.4% eclipse
+  Gaia 4879180228051481216  G=16.23  109.8" away (5.23 px)  would need a 3.2% eclipse
+  Gaia 4879177131378306816  G=17.67  112.4" away (5.35 px)  would need a 10.2% eclipse
+  Gaia 4879180159332005248  G=15.00  112.6" away (5.36 px)  would need a 1.5% eclipse
+  Gaia 4879177131378306944  G=17.96  118.4" away (5.64 px)  would need a 13.1% eclipse
 
 7. PULSATION / ROTATION (periodogram of the raw light curve)
      0.070 cycles/day  (period 342.92 h)  amplitude    1282 ppm
