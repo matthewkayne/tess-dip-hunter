@@ -1,0 +1,30 @@
+Literature check for TICs: 208572734 178994149
+
+== arXiv 2604.18579: 18 files, 21M
+./aastex701.cls
+./00README.json
+./Toomre_diagram.png
+./RV_vels.png
+./Mollweide_plot.png
+./HR_diagram.png
+./src
+./main.tex
+./correlations.png
+./Candidate_periods.png
+./Example_vettingPlot.png
+./references.bib
+./OffCenter_source.png
+./Faint_class_matrix.png
+./TESS_LC.png
+./Isochrones_rho_teff.png
+./Base_class_matrix.png
+./DetrendingEffect.png
+-- search 208572734:
+-- search 178994149:
+
+== Dataverse doi:10.7910/DVN/CWEUGW
+43 files
+   candidate_table.tab 3635022 
+      download failed HTTP Error 403: Forbidden
+   singleTransit_candidate_table.tab 24997 
+      download failed HTTP Error 403: Forbidden
