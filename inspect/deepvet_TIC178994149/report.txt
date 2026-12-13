@@ -1,0 +1,45 @@
+DEEP VET  TIC 178994149  T0=3998.9107  duration=3.0 h  period=None
+
+Light curves: s98 SPOC, s106 SPOC, s107 SPOC
+Star: Teff=3320.0 K, R=0.48247099 Rsun, logg=4.75278997, RA=69.7620594438859, Dec=-29.3278300410873
+
+1. EVERY PREDICTED TRANSIT
+   sector author   time        in-pts  depth(ppm)  +/-   sigma
+   s98   SPOC        3998.911     72      19117    1123   17.0
+
+3. SHAPE (trapezoid fit)
+   depth 28436 ppm, total duration 2.59 h, flat-bottom fraction 0.27 (U-shaped: planet-like)
+
+4. STAR DENSITY vs DIP LENGTH
+   star mass from logg and radius: 0.48 Msun
+   radius ratio ~0.169 -> object ~0.79 Jupiter widths (more if grazing)
+   if the orbit were  10 days, a central dip would last 2.8 h
+   if the orbit were  20 days, a central dip would last 3.5 h
+   if the orbit were  50 days, a central dip would last 4.8 h
+   if the orbit were 100 days, a central dip would last 6.1 h
+   if the orbit were 300 days, a central dip would last 8.7 h
+   observed 2.6 h -> the orbit is at least the period whose central duration matches
+
+5. PIXELS AT EVERY TRANSIT (where did the light go?)
+   s98 3998.911 (pixel file): lost light 15.0 sigma, 0.40 px from target
+
+6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
+Target Gaia DR3 4879180296770956416: G=14.83, RUWE=1.12 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
+  gaiadr3.vari_classifier_result: NOT LISTED
+  gaiadr3.vari_eclipsing_binary: NOT LISTED
+Neighbours within 126" (6 TESS pixels): 18; bright enough to fake the dip: 7
+  Gaia 4879180331130693504  G=14.01   71.8" away (3.42 px)  would need a 4.2% eclipse
+  Gaia 4879177268817264896  G=18.16   83.5" away (3.98 px)  would need a 64.1% eclipse
+  Gaia 4879180395553471744  G=17.70   87.2" away (4.15 px)  would need a 43.0% eclipse
+  Gaia 4879180228051481216  G=16.23  109.8" away (5.23 px)  would need a 13.2% eclipse
+  Gaia 4879177131378306816  G=17.67  112.4" away (5.35 px)  would need a 41.8% eclipse
+  Gaia 4879180159332005248  G=15.00  112.6" away (5.36 px)  would need a 6.2% eclipse
+  Gaia 4879177131378306944  G=17.96  118.4" away (5.64 px)  would need a 53.8% eclipse
+
+7. PULSATION / ROTATION (periodogram of the raw light curve)
+     0.070 cycles/day  (period 342.92 h)  amplitude    1282 ppm
+     0.889 cycles/day  (period  26.98 h)  amplitude     953 ppm
+     0.200 cycles/day  (period 120.06 h)  amplitude     946 ppm
+     0.410 cycles/day  (period  58.57 h)  amplitude     942 ppm
+     0.680 cycles/day  (period  35.32 h)  amplitude     936 ppm
+   (delta Scuti pulsation shows as peaks above ~5 cycles/day; compare amplitudes with the dip depth)
