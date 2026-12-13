@@ -1,0 +1,84 @@
+DEEP VET  TIC 389966039  T0=3608.0591  duration=2.5 h  period=2.734
+
+Light curves: s84 SPOC, s85 SPOC
+Star: Teff=5498.0 K, R=1.00317001 Rsun, logg=4.41759014, RA=276.99663938893, Dec=55.7205525961435
+
+1. EVERY PREDICTED TRANSIT
+   sector author   time        in-pts  depth(ppm)  +/-   sigma
+   s84   SPOC        3586.187      0   NO DATA (gap)
+   s84   SPOC        3588.921     60       2641    4592    0.6
+   s84   SPOC        3591.655     59      -4169    3662   -1.1
+   s84   SPOC        3594.389     60      30935    3537    8.7
+   s84   SPOC        3597.123      0   NO DATA (gap)
+   s84   SPOC        3599.857      0   NO DATA (gap)
+   s84   SPOC        3602.591     24        566    7035    0.1
+   s84   SPOC        3605.325     60       8139    3773    2.2
+   s84   SPOC        3608.059     60      35733    3504   10.2
+   s85   SPOC        3610.793     60      -2444    3173   -0.8
+   s85   SPOC        3613.527      0   NO DATA (gap)
+   s85   SPOC        3616.261      6      -4470   12773   -0.3
+   s85   SPOC        3618.995     60       -147    3158   -0.0
+   s85   SPOC        3621.729     60      42474    3230   13.1
+   s85   SPOC        3624.463      0   NO DATA (gap)
+   s85   SPOC        3627.197      0   NO DATA (gap)
+   s85   SPOC        3629.931      3      -9817   16689   -0.6
+   s85   SPOC        3632.665     60      -4556    3247   -1.4
+   s85   SPOC        3635.399     60      30617    3390    9.0
+
+2. FOLDED ON THE PERIOD
+   primary depth 12830 +/- 1108 ppm (11.6 sigma)
+   dip at half-phase (secondary eclipse, or real period = P/2): -383 +/- 1059 ppm (-0.4 sigma)
+   odd transits 12283 +/- 1460, even 13793 +/- 1702 ppm (difference 0.7 sigma)
+   strongest dip elsewhere in the orbit: phase 0.220 at 3.1 sigma
+
+3. SHAPE (trapezoid fit)
+   depth 15105 ppm, total duration 2.52 h, flat-bottom fraction 0.43 (U-shaped: planet-like)
+
+4. STAR DENSITY vs DIP LENGTH
+   star mass from logg and radius: 0.96 Msun
+   radius ratio ~0.123 -> object ~1.20 Jupiter widths (more if grazing)
+   longest possible dip for this orbit (dead-centre crossing): 2.9 h; observed 2.5 h
+   implied impact parameter b ~ 0.56 (above ~0.9 = grazing; grazing transits are V-shaped and the true object can be larger than it looks)
+
+5. PIXELS AT EVERY TRANSIT (where did the light go?)
+   s84 3588.921 (pixel file): lost light -0.5 sigma, 3.65 px from target  (too faint to locate)
+   s84 3591.655 (pixel file): lost light -0.2 sigma, 3.32 px from target  (too faint to locate)
+   s84 3594.389 (pixel file): lost light 9.4 sigma, 0.13 px from target
+   s84 3602.591 (pixel file): lost light -0.8 sigma, 2.83 px from target  (too faint to locate)
+   s84 3605.325 (pixel file): lost light 2.0 sigma, 0.67 px from target  (too faint to locate)
+   s84 3608.059 (pixel file): lost light 8.7 sigma, 0.27 px from target
+   s85 3610.793 (pixel file): lost light 8.7 sigma, 6.04 px from target
+   s85 3616.261 (pixel file): lost light -1.0 sigma, 6.93 px from target  (too faint to locate)
+   s85 3618.995 (pixel file): lost light -0.4 sigma, 5.58 px from target  (too faint to locate)
+   s85 3621.729 (pixel file): lost light 9.8 sigma, 0.22 px from target
+   s85 3629.931 (pixel file): lost light 0.8 sigma, 4.15 px from target  (too faint to locate)
+   s85 3632.665 (pixel file): lost light -0.1 sigma, 4.50 px from target  (too faint to locate)
+   s85 3635.399 (pixel file): lost light 8.2 sigma, 0.20 px from target
+
+6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
+Target Gaia DR3 2150642858441007488: G=15.32, RUWE=1.01 (above 1.4 hints at an unseen companion), non_single_star=0, variable_flag=NOT_AVAILABLE
+  close-companion signs: astrometric_excess_noise=0.000 mas (sig 0.0; above 2 is significant), ipd_frac_multi_peak=0% (above ~2% = Gaia often saw two peaks), ipd_gof_harmonic_amplitude=0.022 (above ~0.1 = elongated image), duplicated_source=False
+  VERDICT: no sign of a close companion in Gaia
+  gaiadr3.vari_classifier_result: NOT LISTED
+  gaiadr3.vari_eclipsing_binary: NOT LISTED
+Neighbours within 126" (6 TESS pixels): 42; bright enough to fake the dip: 23
+  Gaia 2150642892800742528  G=19.67   63.6" away (3.03 px)  would need a 84.2% eclipse
+  Gaia 2150642892800742144  G=19.57   67.1" away (3.19 px)  would need a 77.4% eclipse
+  Gaia 2150641136157730944  G=18.21   67.5" away (3.22 px)  would need a 23.1% eclipse
+  Gaia 2150642613626491904  G=17.26   69.4" away (3.31 px)  would need a 10.5% eclipse
+  Gaia 2150642652281064832  G=19.06   69.6" away (3.31 px)  would need a 48.8% eclipse
+  Gaia 2150642892800741632  G=19.41   71.3" away (3.40 px)  would need a 66.9% eclipse
+  Gaia 2150642647986230400  G=19.57   75.0" away (3.57 px)  would need a 77.5% eclipse
+  Gaia 2150642613626484480  G=18.32   76.2" away (3.63 px)  would need a 25.5% eclipse
+  Gaia 2150642927160484608  G=16.28   80.9" away (3.85 px)  would need a 5.2% eclipse
+  Gaia 2150641415331990016  G=17.41   90.4" away (4.30 px)  would need a 11.9% eclipse
+  Gaia 2150642995879966464  G=16.39   94.7" away (4.51 px)  would need a 5.6% eclipse
+  Gaia 2150642716705737216  G=18.39   95.1" away (4.53 px)  would need a 27.0% eclipse
+
+7. PULSATION / ROTATION (periodogram of the raw light curve)
+     0.200 cycles/day  (period 120.06 h)  amplitude    4462 ppm
+     0.260 cycles/day  (period  92.36 h)  amplitude    4013 ppm
+     0.410 cycles/day  (period  58.57 h)  amplitude    3251 ppm
+     0.140 cycles/day  (period 171.50 h)  amplitude    2997 ppm
+     0.080 cycles/day  (period 300.08 h)  amplitude    2511 ppm
+   (delta Scuti pulsation shows as peaks above ~5 cycles/day; compare amplitudes with the dip depth)
