@@ -11,9 +11,35 @@ out = open("inspect/catcheck/report.txt", "w")
 def p(*a):
     print(*a); print(*a, file=out)
 v = Vizier(columns=["*", "_r"], row_limit=20)
-res = v.query_region(c, radius=rad * u.arcsec)
+res = None
+for server in ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu", "vizier.iucaa.in"]:
+    try:
+        v.VIZIER_SERVER = server
+        res = v.query_region(c, radius=rad * u.arcsec)
+        p(f"all-catalogue search via {server}")
+        break
+    except Exception as e:
+        p(f"all-catalogue search failed on {server}: {str(e)[:120]}")
+named = {"VSX": "B/vsx/vsx", "ATLAS variables": "J/AJ/156/241", "ASAS-SN variables": "II/366",
+         "ZTF periodic variables": "J/ApJS/249/18", "Gaia DR3 vari classifier": "I/358/vclassre",
+         "Gaia DR3 eclipsing binaries": "I/358/veb", "TESS EB catalogue": "J/ApJS/258/16",
+         "CRTS variables": "J/ApJS/213/9", "WISE variables": "J/ApJS/256/40", "SIMBAD-like GCVS": "B/gcvs"}
+p("\nNamed variable-star catalogues:")
+for label, cat in named.items():
+    for server in ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu"]:
+        try:
+            v.VIZIER_SERVER = server
+            r = v.query_region(c, radius=rad * u.arcsec, catalog=cat)
+            p(f"  {label} ({cat}): {sum(len(t) for t in r)} matches")
+            for t in r:
+                p(t[:3])
+            break
+        except Exception as e:
+            p(f"  {label} ({cat}) on {server}: error {str(e)[:80]}")
+if res is None:
+    res = {}
 p(f"VizieR tables with a source within {rad} arcsec: {len(res)}")
-for name in res.keys():
+for name in (res.keys() if hasattr(res, "keys") else []):
     t = res[name]
     try:
         desc = t.meta.get("description", "")
