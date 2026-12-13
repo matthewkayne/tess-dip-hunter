@@ -1,0 +1,36 @@
+DEEP VET  TIC 130502317  T0=3496.3833  duration=4.0 h  period=None
+
+Light curves: s80 SPOC
+Star: Teff=6206.0 K, R=1.09390998 Rsun, logg=4.43564987, RA=281.07253245372, Dec=6.66319829292407
+
+1. EVERY PREDICTED TRANSIT
+   sector author   time        in-pts  depth(ppm)  +/-   sigma
+   s80   SPOC        3496.383     96      12322    1150   10.7
+
+3. SHAPE (trapezoid fit)
+   depth 16186 ppm, total duration 6.23 h, flat-bottom fraction 0.05 (V-shaped: grazing, common for eclipsing binaries)
+
+4. STAR DENSITY vs DIP LENGTH
+   star mass from logg and radius: 1.19 Msun
+   radius ratio ~0.127 -> object ~1.35 Jupiter widths (more if grazing)
+   if the orbit were  10 days, a central dip would last 4.6 h
+   if the orbit were  20 days, a central dip would last 5.7 h
+   if the orbit were  50 days, a central dip would last 7.8 h
+   if the orbit were 100 days, a central dip would last 9.8 h
+   if the orbit were 300 days, a central dip would last 14.1 h
+   observed 6.2 h -> the orbit is at least the period whose central duration matches
+
+5. PIXELS AT EVERY TRANSIT (where did the light go?)
+   s80 3496.383 (pixel file): lost light 10.0 sigma, 0.08 px from target
+
+6. GAIA: NEIGHBOURS AND THE TARGET'S OWN BINARY FLAGS
+   failed: Error 503:
+Server overloaded: synchronous job rejected due to maximum number of synchronous queued jobs (150) reached. Please, try again later.
+
+7. PULSATION / ROTATION (periodogram of the raw light curve)
+     0.110 cycles/day  (period 218.26 h)  amplitude    1554 ppm
+     0.320 cycles/day  (period  75.04 h)  amplitude    1171 ppm
+     0.490 cycles/day  (period  49.01 h)  amplitude    1053 ppm
+     0.260 cycles/day  (period  92.36 h)  amplitude     868 ppm
+     4.507 cycles/day  (period   5.33 h)  amplitude     857 ppm
+   (delta Scuti pulsation shows as peaks above ~5 cycles/day; compare amplitudes with the dip depth)
