@@ -16,7 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
-      - run: python catcheck.py "${{ github.event.inputs.ra }}" "${{ github.event.inputs.dec }}" "${{ github.event.inputs.radius_arcsec }}"
+      - run: |
+          if [ "${{ github.event.inputs.radius_arcsec }}" = "dr4" ]; then python dr4detail.py; else python catcheck.py "${{ github.event.inputs.ra }}" "${{ github.event.inputs.dec }}" "${{ github.event.inputs.radius_arcsec }}"; fi
       - name: Publish
         if: always()
         run: |
@@ -26,7 +27,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             rm -rf rb
             git clone -q --depth 1 --branch results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rb
-            mkdir -p rb/inspect && rm -rf rb/inspect/catcheck && cp -r "$GITHUB_WORKSPACE/inspect/catcheck" rb/inspect/ || true
+            mkdir -p rb/inspect && cp -r "$GITHUB_WORKSPACE/inspect/catcheck" rb/inspect/ || true
             cd rb && git add -A && git commit -qm "catalogue check" || { cd ..; break; }
             if git push -q origin results; then cd ..; break; fi
             cd ..; sleep $((attempt * 7))
