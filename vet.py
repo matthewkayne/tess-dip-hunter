@@ -65,17 +65,51 @@ def centroid(img):
     return (np.nan, np.nan) if s == 0 else ((x * img).sum() / s, (y * img).sum() / s)
 
 
+def gaia_vizier(ra, dec, radius_arcsec):
+    """Gaia DR3 from the VizieR mirrors (used when the ESA Gaia archive is down).
+    Returns archive-style column names."""
+    import numpy as np
+    from astroquery.vizier import Vizier
+    from astropy.coordinates import SkyCoord
+    import astropy.units as u
+    c = SkyCoord(ra * u.deg, dec * u.deg)
+    cols = ["Source", "RA_ICRS", "DE_ICRS", "Gmag", "RUWE", "epsi", "sepsi", "IPDfmp", "IPDgofha", "Dup"]
+    last = None
+    for server in ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu", "vizier.iucaa.in"]:
+        try:
+            v = Vizier(columns=cols, row_limit=500)
+            v.VIZIER_SERVER = server
+            res = v.query_region(c, radius=radius_arcsec * u.arcsec, catalog="I/355/gaiadr3")
+            if not len(res):
+                return None
+            t = res[0].to_pandas()
+            t = t.rename(columns={"Source": "source_id", "RA_ICRS": "ra", "DE_ICRS": "dec", "Gmag": "phot_g_mean_mag",
+                                  "RUWE": "ruwe", "epsi": "astrometric_excess_noise",
+                                  "sepsi": "astrometric_excess_noise_sig", "IPDfmp": "ipd_frac_multi_peak",
+                                  "IPDgofha": "ipd_gof_harmonic_amplitude", "Dup": "duplicated_source"})
+            t["dist_arcsec"] = np.hypot((t.ra - ra) * np.cos(np.radians(dec)), t.dec - dec) * 3600
+            return t.sort_values("dist_arcsec").reset_index(drop=True)
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"VizieR Gaia mirrors failed: {last}")
+
+
 def gaia_neighbours(ra, dec, radius_arcsec=126):
     from astropy.coordinates import SkyCoord
     import astropy.units as u
-    from astroquery.gaia import Gaia
-    Gaia.ROW_LIMIT = 200
-    c = SkyCoord(ra * u.deg, dec * u.deg)
-    job = Gaia.cone_search_async(c, radius=u.Quantity(radius_arcsec, u.arcsec))
-    tab = job.get_results().to_pandas()
-    tab.columns = [x.lower() for x in tab.columns]
-    tab = tab.sort_values("dist")
-    return tab[["source_id", "ra", "dec", "phot_g_mean_mag", "dist"]].assign(dist_arcsec=lambda d: d.dist * 3600)
+    try:
+        from astroquery.gaia import Gaia
+        Gaia.ROW_LIMIT = 200
+        c = SkyCoord(ra * u.deg, dec * u.deg)
+        job = Gaia.cone_search_async(c, radius=u.Quantity(radius_arcsec, u.arcsec))
+        tab = job.get_results().to_pandas()
+        tab.columns = [x.lower() for x in tab.columns]
+        tab = tab.sort_values("dist")
+        return tab[["source_id", "ra", "dec", "phot_g_mean_mag", "dist"]].assign(dist_arcsec=lambda d: d.dist * 3600)
+    except Exception:
+        # ESA archive down: fall back to the VizieR copy of Gaia DR3
+        t = gaia_vizier(ra, dec, radius_arcsec)
+        return t[["source_id", "ra", "dec", "phot_g_mean_mag", "dist_arcsec"]]
 
 
 def get_pixels(lk, tic, sector):

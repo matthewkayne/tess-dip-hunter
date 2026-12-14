@@ -379,11 +379,18 @@ def main():
         try:
             try:
                 from astroquery.gaia import Gaia
-                cc = Gaia.launch_job(
-                    "SELECT TOP 1 ruwe, astrometric_excess_noise_sig, ipd_frac_multi_peak, "
-                    "ipd_gof_harmonic_amplitude, duplicated_source FROM gaiadr3.gaia_source "
-                    f"WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE({r.ra},{r.dec},{3/3600})) "
-                    "ORDER BY phot_g_mean_mag").get_results()
+                try:
+                    cc = Gaia.launch_job(
+                        "SELECT TOP 1 ruwe, astrometric_excess_noise_sig, ipd_frac_multi_peak, "
+                        "ipd_gof_harmonic_amplitude, duplicated_source FROM gaiadr3.gaia_source "
+                        f"WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE({r.ra},{r.dec},{3/3600})) "
+                        "ORDER BY phot_g_mean_mag").get_results()
+                except Exception:
+                    # ESA Gaia archive down: use the VizieR copy of Gaia DR3
+                    from vet import gaia_vizier
+                    vt = gaia_vizier(r.ra, r.dec, 3)
+                    cc = [] if vt is None or not len(vt) else [vt.sort_values("phot_g_mean_mag").iloc[0]]
+                    row["gaia_source"] = "vizier"
                 if len(cc):
                     g = cc[0]
                     bad = []
